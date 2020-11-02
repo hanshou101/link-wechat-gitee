@@ -2,6 +2,7 @@ package com.linkwechat.web.controller.wecom;
 
 import java.util.List;
 
+import com.dtflys.forest.annotation.Post;
 import com.linkwechat.common.annotation.Log;
 import com.linkwechat.common.constant.WeConstans;
 import com.linkwechat.common.core.controller.BaseController;
@@ -40,11 +41,12 @@ public class WeCustomerController extends BaseController
      * 查询企业微信客户列表
      */
     @PreAuthorize("@ss.hasPermi('customerManage:customer:list')")
-    @GetMapping("/list")
-    public TableDataInfo list(WeCustomer weCustomer)
+    @PostMapping("/list")
+    public TableDataInfo list(@RequestBody WeCustomer weCustomer)
     {
         startPage();
         List<WeCustomer> list = weCustomerService.selectWeCustomerList(weCustomer);
+
         return getDataTable(list);
     }
 

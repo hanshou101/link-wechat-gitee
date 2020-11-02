@@ -12,13 +12,15 @@ export default {
   data() {
     return {
       query: {
-        pageNum: 1,
-        pageSize: 10,
         name: "", // "客户名称",
-        userId: "", // "添加人id",
-        tagIds: "", // "标签id,多个标签，id使用逗号隔开",
-        beginTime: "", // "开始时间",
-        endTime: "", // "结束时间"
+        params:{
+          pageNum: 1,
+          pageSize: 10,
+          beginTime: "", // "开始时间",
+          endTime: "", // "结束时间",
+          userId: "", // "添加人id",
+          tagIds: "", // "标签id,多个标签，id使用逗号隔开",
+        }
       },
       queryTag: [], // 搜索框选择的标签
       queryUser: [], // 搜索框选择的添加人
@@ -92,12 +94,11 @@ export default {
   mounted() {},
   methods: {
     getList(page) {
-      // console.log(this.dateRange);
       if (this.dateRange[0]) {
-        this.query.beginTime = this.dateRange[0];
-        this.query.endTime = this.dateRange[1];
+        this.query.params.beginTime = this.dateRange[0];
+        this.query.params.endTime = this.dateRange[1];
       }
-      page && (this.query.pageNum = page);
+      page && (this.query.params.pageNum = page);
       this.loading = true;
       api
         .getList(this.query)
@@ -177,11 +178,11 @@ export default {
     },
     selectedUser(list) {
       this.queryUser = list;
-      this.query.userId = list.map((d) => d.id) + "";
+      this.query.params.userId = list.map((d) => d.id) + "";
     },
     submitSelectTag(formName) {
       if (this.tagDialogType.type === "query") {
-        this.query.tagIds = this.selectedTag.map((d) => d.tagId) + "";
+        this.query.params.tagIds = this.selectedTag.map((d) => d.tagId) + "";
         // debugger;
         this.queryTag = this.selectedTag;
         this.dialogVisible = false;
@@ -366,8 +367,8 @@ export default {
     <pagination
       v-show="total>0"
       :total="total"
-      :page.sync="query.pageNum"
-      :limit.sync="query.pageSize"
+      :page.sync="query.params.pageNum"
+      :limit.sync="query.params.pageSize"
       @pagination="getList()"
     />
 
