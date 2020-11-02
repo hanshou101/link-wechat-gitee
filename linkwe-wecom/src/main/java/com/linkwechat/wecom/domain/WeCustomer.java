@@ -27,7 +27,7 @@ import org.apache.commons.lang3.builder.ToStringStyle;
 @AllArgsConstructor
 @NoArgsConstructor
 @TableName("we_customer")
-public class WeCustomer extends BaseEntity {
+public class WeCustomer{
 
     /** 外部联系人的userid */
     @TableId

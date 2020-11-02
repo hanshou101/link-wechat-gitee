@@ -97,6 +97,9 @@ export default {
       if (this.dateRange[0]) {
         this.query.params.beginTime = this.dateRange[0];
         this.query.params.endTime = this.dateRange[1];
+      }else {
+        this.query.params.beginTime = "";
+        this.query.params.endTime = "";
       }
       page && (this.query.params.pageNum = page);
       this.loading = true;
@@ -174,6 +177,9 @@ export default {
       api.sync().then(() => {
         loading.close();
         this.msgSuccess("后台开始同步数据，请稍后关注进度");
+      }).catch(fail => {
+        loading.close();
+        console.log(fail)
       });
     },
     selectedUser(list) {

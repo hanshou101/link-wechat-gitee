@@ -1,28 +1,20 @@
 package com.linkwechat.web.controller.wecom;
 
-import java.util.List;
-
-import com.dtflys.forest.annotation.Post;
 import com.linkwechat.common.annotation.Log;
 import com.linkwechat.common.constant.WeConstans;
 import com.linkwechat.common.core.controller.BaseController;
 import com.linkwechat.common.core.domain.AjaxResult;
 import com.linkwechat.common.core.page.TableDataInfo;
 import com.linkwechat.common.enums.BusinessType;
-import com.linkwechat.common.utils.poi.ExcelUtil;
-import com.linkwechat.wecom.domain.vo.WeMakeCustomerTag;
-import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
 import com.linkwechat.wecom.domain.WeCustomer;
+import com.linkwechat.wecom.domain.WeCustomerQuery;
+import com.linkwechat.wecom.domain.vo.WeMakeCustomerTag;
 import com.linkwechat.wecom.service.IWeCustomerService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 /**
  * 企业微信客户Controller
@@ -42,10 +34,10 @@ public class WeCustomerController extends BaseController
      */
     @PreAuthorize("@ss.hasPermi('customerManage:customer:list')")
     @PostMapping("/list")
-    public TableDataInfo list(@RequestBody WeCustomer weCustomer)
+    public TableDataInfo list(@RequestBody WeCustomerQuery weCustomerQuery)
     {
         startPage();
-        List<WeCustomer> list = weCustomerService.selectWeCustomerList(weCustomer);
+        List<WeCustomer> list = weCustomerService.selectWeCustomerList(weCustomerQuery);
 
         return getDataTable(list);
     }

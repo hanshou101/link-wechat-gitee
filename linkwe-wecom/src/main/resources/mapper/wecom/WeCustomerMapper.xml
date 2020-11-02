@@ -40,7 +40,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         select id, external_userid, name, avatar, type, gender, unionid, birthday, corp_name, corp_full_name, position from we_customer
     </sql>
 
-    <select id="selectWeCustomerList" parameterType="WeCustomer" resultMap="WeCustomerResult">
+    <select id="selectWeCustomerList" parameterType="WeCustomerQuery" resultMap="WeCustomerResult">
           SELECT
                   wc.external_userid,
                   wc.`name`,

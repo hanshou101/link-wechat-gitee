@@ -95,13 +95,13 @@ public class WeCustomerServiceImpl extends ServiceImpl<WeCustomerMapper,WeCustom
     /**
      * 查询企业微信客户列表
      * 
-     * @param weCustomer 企业微信客户
+     * @param weCustomerQuery 企业微信客户
      * @return 企业微信客户
      */
     @Override
-    public List<WeCustomer> selectWeCustomerList(WeCustomer weCustomer)
+    public List<WeCustomer> selectWeCustomerList(WeCustomerQuery weCustomerQuery)
     {
-        return weCustomerMapper.selectWeCustomerList(weCustomer);
+        return weCustomerMapper.selectWeCustomerList(weCustomerQuery);
     }
 
 
