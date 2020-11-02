@@ -14,10 +14,12 @@ const service = config.services.wecom + '/customer'
     "endTime": "结束时间"
 }
  */
+console.log(request)
 export function getList(params) {
   return request({
     url: service + '/list',
-    params
+    method: 'post',
+    data: params
   })
 }
 

@@ -73,6 +73,32 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         LEFT JOIN we_user wu ON wu.user_id=wfcr.user_id
          LEFT JOIN we_flower_customer_tag_rel wfcrf ON wfcrf.flower_customer_rel_id = wfcr.id
         LEFT JOIN we_tag wt ON wt.tag_id = wfcrf.tag_id
+        <where>
+            <if test="name != null and name !=''">
+                AND wc.name like concat('%', #{name}, '%')
+            </if>
+            <if test="params.userId != null and params.userId !=''">
+                AND wfcr.user_id =  #{params.userId}
+            </if>
+
+            <if test="params.tagIds != null and params.tagIds !=''">
+                <if test="params.tagIds.indexOf(',') != -1">
+                    and  wt.tag_id in
+                    <foreach item="item" index="index" collection="params.tagIds.split(',')" open="(" separator="," close=")">
+                        #{item}
+                    </foreach>
+                </if>
+                <if test="params.tagIds.indexOf(',') == -1">
+                    and  wt.tag_id=#{params.tagIds}
+                </if>
+            </if>
+            <if test="params.beginTime != null and params.beginTime != ''"><!-- 开始时间检索 -->
+                AND date_format(wfcr.create_time,'%y%m%d') &gt;= date_format(#{params.beginTime},'%y%m%d')
+            </if>
+            <if test="params.endTime != null and params.endTime != ''"><!-- 结束时间检索 -->
+                AND date_format(wfcr.create_time,'%y%m%d') &lt;= date_format(#{params.endTime},'%y%m%d')
+            </if>
+        </where>
     </select>
     
     <select id="selectWeCustomerById" parameterType="Long" resultMap="WeCustomerResult">

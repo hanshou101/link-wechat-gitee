@@ -29,10 +29,7 @@ import javax.validation.constraints.NotBlank;
 @AllArgsConstructor
 @NoArgsConstructor
 @TableName("we_customer")
-public class WeCustomer
-{
-    private static final long serialVersionUID = 1L;
-
+public class WeCustomer extends BaseEntity {
 
     /** 外部联系人的userid */
     @TableId
