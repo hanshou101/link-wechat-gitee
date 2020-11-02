@@ -3,21 +3,21 @@ package com.linkwechat.wecom.service.impl;
 import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.util.ArrayUtil;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.extension.conditions.query.LambdaQueryChainWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.linkwechat.common.constant.WeConstans;
-import com.linkwechat.common.utils.DateUtils;
 import com.linkwechat.common.utils.SecurityUtils;
 import com.linkwechat.common.utils.SnowFlakeUtil;
+import com.linkwechat.common.utils.StringUtils;
 import com.linkwechat.common.utils.bean.BeanUtils;
-import com.linkwechat.framework.web.domain.server.Sys;
 import com.linkwechat.wecom.client.WeCropTagClient;
 import com.linkwechat.wecom.client.WeCustomerClient;
 import com.linkwechat.wecom.client.WeUserClient;
 import com.linkwechat.wecom.domain.*;
 import com.linkwechat.wecom.domain.dto.AllocateWeCustomerDto;
-import com.linkwechat.wecom.domain.dto.WeResultDto;
-import com.linkwechat.wecom.domain.dto.customer.*;
+import com.linkwechat.wecom.domain.dto.customer.CutomerTagEdit;
+import com.linkwechat.wecom.domain.dto.customer.ExternalUserDetail;
+import com.linkwechat.wecom.domain.dto.customer.ExternalUserList;
+import com.linkwechat.wecom.domain.dto.customer.FollowUserList;
 import com.linkwechat.wecom.domain.dto.tag.WeCropGroupTagDto;
 import com.linkwechat.wecom.domain.dto.tag.WeCropGroupTagListDto;
 import com.linkwechat.wecom.domain.dto.tag.WeCropTagDto;
@@ -32,6 +32,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.*;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 /**
  * 企业微信客户Service业务层处理
@@ -122,148 +123,120 @@ public class WeCustomerServiceImpl extends ServiceImpl<WeCustomerMapper,WeCustom
             Arrays.asList(followUserList.getFollow_user())
                     .stream().forEach(k->{
 
-                //获取指定联系人对应的客户
-                ExternalUserList externalUsers = weCustomerClient.list(k);
-                if(WeConstans.WE_SUCCESS_CODE.equals(externalUsers.getErrcode())
-                || WeConstans.NOT_EXIST_CONTACT.equals(externalUsers.getErrcode())
-                && ArrayUtil.isNotEmpty(externalUsers.getExternal_userid())){
+                List<ExternalUserDetail> list = new ArrayList<>();
+                getByUser(k,null,list);
+                list.forEach(userDetail ->{
+                    //客户入库
+                    WeCustomer  weCustomer=new WeCustomer();
+                    BeanUtils.copyPropertiesignoreOther( userDetail.getExternal_contact(),weCustomer);
+                    this.saveOrUpdate(weCustomer);
 
-                    Arrays.asList(externalUsers.getExternal_userid()).forEach(v->{
-
-                        //获取指定客户的详情
-                        ExternalUserDetail externalUserDetail = weCustomerClient.get(v);
-
-                        if(WeConstans.WE_SUCCESS_CODE.equals(externalUserDetail.getErrcode())){
-                            //客户入库
-                            WeCustomer  weCustomer=new WeCustomer();
-                            BeanUtils.copyPropertiesignoreOther( externalUserDetail.getExternal_contact(),weCustomer);
-                            this.saveOrUpdate(weCustomer);
-
-                            //客户与通讯录客户关系
-                            List<WeTag> weTags=new ArrayList<>();
-                            List<WeTagGroup> weGroups=new ArrayList<>();
-                            List<WeFlowerCustomerTagRel> weFlowerCustomerTagRels=new ArrayList<>();
-                            List<WeFlowerCustomerRel> weFlowerCustomerRel=new ArrayList<>();
-                            externalUserDetail.getFollow_user().stream().forEach(kk->{
+                    //客户与通讯录客户关系
+                    List<WeTag> weTags=new ArrayList<>();
+                    List<WeTagGroup> weGroups=new ArrayList<>();
+                    List<WeFlowerCustomerTagRel> weFlowerCustomerTagRels=new ArrayList<>();
+                    List<WeFlowerCustomerRel> weFlowerCustomerRel=new ArrayList<>();
+                    userDetail.getFollow_info().stream().forEach(kk->{
 //                                WeFlowerCustomerRel weFlowerCustomerRelOne=new WeFlowerCustomerRel();
 //                                BeanUtils.copyPropertiesignoreOther(kk,weFlowerCustomerRelOne);
 
-                                Long weFlowerCustomerRelId=SnowFlakeUtil.nextId();
+                        Long weFlowerCustomerRelId=SnowFlakeUtil.nextId();
 //                                weFlowerCustomerRelOne.setId(weFlowerCustomerRelId);
 //                                weFlowerCustomerRelOne.setExternalUserid(weCustomer.getExternalUserid());
-                                weFlowerCustomerRel.add(WeFlowerCustomerRel.builder()
-                                        .id(weFlowerCustomerRelId)
-                                         .userId(kk.getUserid())
-                                        .description(kk.getDescription())
-                                        .remarkCorpName(kk.getRemark_company())
-                                        .remarkMobiles(kk.getRemark_mobiles())
-                                        .operUserid(kk.getOper_userid())
-                                        .addWay(kk.getAdd_way())
-                                        .externalUserid(weCustomer.getExternalUserid())
-                                        .createTime(new Date(kk.getCreatetime() * 1000L))
-                                        .build());
+                        weFlowerCustomerRel.add(WeFlowerCustomerRel.builder()
+                                .id(weFlowerCustomerRelId)
+                                .userId(k)
+                                .description(kk.getDescription())
+                                .remarkCorpName(kk.getRemark_company())
+                                .remarkMobiles(kk.getRemark_mobiles())
+                                .operUserid(kk.getOper_userid())
+                                .addWay(kk.getAdd_way())
+                                .externalUserid(weCustomer.getExternalUserid())
+                                .createTime(new Date(kk.getCreatetime() * 1000L))
+                                .build());
 
-                                List<ExternalUserTag> tags = kk.getTags();
-                                if(CollectionUtil.isNotEmpty(tags)){
+                        List<String> tags = Stream.of(kk.getTag_id()).collect(Collectors.toList());
+                        if(CollectionUtil.isNotEmpty(tags)){
 
-                                    //获取相关标签组
-                                    WeCropGroupTagListDto weCropGroupTagListDto = weCropTagClient.getCorpTagListByTagIds(WeFindCropTagParam.builder()
-                                            .tag_id(ArrayUtil.toArray(tags.stream().map(ExternalUserTag::getTag_id).collect(Collectors.toList()), String.class))
-                                            .build());
+                            //获取相关标签组
+                            WeCropGroupTagListDto weCropGroupTagListDto = weCropTagClient.getCorpTagListByTagIds(WeFindCropTagParam.builder()
+                                    .tag_id(kk.getTag_id())
+                                    .build());
 
-                                    if(weCropGroupTagListDto.getErrcode().equals(WeConstans.WE_SUCCESS_CODE)){
-                                        List<WeCropGroupTagDto> tagGroups = weCropGroupTagListDto.getTag_group();
-                                        if(CollectionUtil.isNotEmpty(tagGroups)){
-                                            tagGroups.stream().forEach(tagGroup->{
-                                                    weGroups.add(
-                                                        WeTagGroup.builder()
-                                                                .groupId(tagGroup.getGroup_id())
-                                                                .gourpName(tagGroup.getGroup_name())
-                                                                .createBy(SecurityUtils.getUsername())
-                                                                .build()
-                                                     );
+                            if(weCropGroupTagListDto.getErrcode().equals(WeConstans.WE_SUCCESS_CODE)){
+                                List<WeCropGroupTagDto> tagGroups = weCropGroupTagListDto.getTag_group();
+                                if(CollectionUtil.isNotEmpty(tagGroups)){
+                                    tagGroups.stream().forEach(tagGroup->{
+                                        weGroups.add(
+                                                WeTagGroup.builder()
+                                                        .groupId(tagGroup.getGroup_id())
+                                                        .gourpName(tagGroup.getGroup_name())
+                                                        .createBy(SecurityUtils.getUsername())
+                                                        .build()
+                                        );
 
-                                                List<WeCropTagDto> weCropTagDtos= tagGroup.getTag();
+                                        List<WeCropTagDto> weCropTagDtos= tagGroup.getTag();
+                                        if(CollectionUtil.isNotEmpty(weCropTagDtos)){
+                                            Map<String,String> map = weCropTagDtos.stream().collect(Collectors.toMap(WeCropTagDto::getId,WeCropTagDto::getName));
+                                            tags.forEach(tag->{
+                                                if (map.containsKey(tag)){
+                                                    weTags.add(
+                                                            WeTag.builder()
+                                                                    .groupId(tagGroup.getGroup_id())
+                                                                    .tagId(tag)
+                                                                    .name(map.get(tag))
+                                                                    .build()
+                                                    );
 
-                                                if(CollectionUtil.isNotEmpty(weCropTagDtos)){
-                                                    Set<String> tagIdsSet = weCropTagDtos.stream().map(WeCropTagDto::getId).collect(Collectors.toSet());
-
-                                                        tags.stream().forEach(tag->{
-
-                                                            if(tagIdsSet.contains(tag.getTag_id())){
-
-                                                                weTags.add(
-                                                                        WeTag.builder()
-                                                                                .groupId(tagGroup.getGroup_id())
-                                                                                .tagId(tag.getTag_id())
-                                                                                .name(tag.getTag_name())
-                                                                                .build()
-                                                                );
-
-                                                                weFlowerCustomerTagRels.add(
-                                                                        WeFlowerCustomerTagRel.builder()
-                                                                                .flowerCustomerRelId(weFlowerCustomerRelId)
-                                                                                .tagId(tag.getTag_id())
-                                                                                .createTime(new Date())
-                                                                                .build()
-                                                                );
-
-
-                                                            }
-
-
-
-                                                        });
-
-
+                                                    weFlowerCustomerTagRels.add(
+                                                            WeFlowerCustomerTagRel.builder()
+                                                                    .flowerCustomerRelId(weFlowerCustomerRelId)
+                                                                    .tagId(tag)
+                                                                    .createTime(new Date())
+                                                                    .build()
+                                                    );
                                                 }
 
-
                                             });
-
-
-
-
                                         }
-                                    }
+
+                                    });
+
 
 
 
                                 }
-                            });
-                            List<WeFlowerCustomerRel> weFlowerCustomerRels = iWeFlowerCustomerRelService.list(new LambdaQueryWrapper<WeFlowerCustomerRel>()
-                                    .eq(WeFlowerCustomerRel::getExternalUserid, weCustomer.getExternalUserid()));
-
-                            if(CollectionUtil.isNotEmpty(weFlowerCustomerRels)){
-                                List<Long> weFlowerCustomerRelIds = weFlowerCustomerRels.stream().map(WeFlowerCustomerRel::getId).collect(Collectors.toList());
-                                iWeFlowerCustomerTagRelService.remove(
-                                        new LambdaQueryWrapper<WeFlowerCustomerTagRel>().in(WeFlowerCustomerTagRel::getFlowerCustomerRelId,
-                                                weFlowerCustomerRelIds)
-                                );
-
-                                iWeFlowerCustomerRelService.removeByIds(
-                                        weFlowerCustomerRelIds
-                                );
                             }
 
 
-                            iWeFlowerCustomerRelService.saveBatch(weFlowerCustomerRel);
-
-                            //设置标签跟客户关系，标签和标签组,saveOrUpdate，建立标签与添加人关系
-                            if(CollectionUtil.isNotEmpty(weTags)&&CollectionUtil.isNotEmpty(weGroups)){
-                                iWeTagService.saveOrUpdateBatch(weTags);
-                                iWeTagGroupService.saveOrUpdateBatch(weGroups);
-                                iWeFlowerCustomerTagRelService.saveOrUpdateBatch(weFlowerCustomerTagRels);
-                            }
 
                         }
-
-
-
                     });
+                    List<WeFlowerCustomerRel> weFlowerCustomerRels = iWeFlowerCustomerRelService.list(new LambdaQueryWrapper<WeFlowerCustomerRel>()
+                            .eq(WeFlowerCustomerRel::getExternalUserid, weCustomer.getExternalUserid()));
 
-                }
+                    if(CollectionUtil.isNotEmpty(weFlowerCustomerRels)){
+                        List<Long> weFlowerCustomerRelIds = weFlowerCustomerRels.stream().map(WeFlowerCustomerRel::getId).collect(Collectors.toList());
+                        iWeFlowerCustomerTagRelService.remove(
+                                new LambdaQueryWrapper<WeFlowerCustomerTagRel>().in(WeFlowerCustomerTagRel::getFlowerCustomerRelId,
+                                        weFlowerCustomerRelIds)
+                        );
 
+                        iWeFlowerCustomerRelService.removeByIds(
+                                weFlowerCustomerRelIds
+                        );
+                    }
+
+
+                    iWeFlowerCustomerRelService.saveBatch(weFlowerCustomerRel);
+
+                    //设置标签跟客户关系，标签和标签组,saveOrUpdate，建立标签与添加人关系
+                    if(CollectionUtil.isNotEmpty(weTags)&&CollectionUtil.isNotEmpty(weGroups)){
+                        iWeTagService.saveOrUpdateBatch(weTags);
+                        iWeTagGroupService.saveOrUpdateBatch(weGroups);
+                        iWeFlowerCustomerTagRelService.saveOrUpdateBatch(weFlowerCustomerTagRels);
+                    }
+                });
             });
 
 
@@ -271,6 +244,20 @@ public class WeCustomerServiceImpl extends ServiceImpl<WeCustomerMapper,WeCustom
 
     }
 
+    private void getByUser(String userId, String nextCursor,List<ExternalUserDetail> list){
+        Map<String,Object> query = new HashMap<>(16);
+        query.put("userid",userId);
+        query.put("cursor",nextCursor);
+        ExternalUserList externalUserList = weCustomerClient.getByUser(query);
+        if(WeConstans.WE_SUCCESS_CODE.equals(externalUserList.getErrcode())
+                || WeConstans.NOT_EXIST_CONTACT.equals(externalUserList.getErrcode())
+                && ArrayUtil.isNotEmpty(externalUserList.getExternal_contact_list())){
+            list.addAll(externalUserList.getExternal_contact_list());
+            if (StringUtils.isNotEmpty(externalUserList.getNext_cursor())){
+                getByUser(userId,externalUserList.getNext_cursor(),list);
+            }
+        }
+    }
 
     /**
      * 分配离职员工客户
