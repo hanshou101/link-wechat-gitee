@@ -167,7 +167,8 @@ public class WeConstans {
      */
     public static final Integer NOT_EXIST_CONTACT=84061;
 
-
+    public static final String USER_ID = "userid";
+    public static final String CURSOR = "cursor";
 
 
 }

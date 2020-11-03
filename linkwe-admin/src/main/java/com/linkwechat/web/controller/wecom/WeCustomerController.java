@@ -6,12 +6,15 @@ import com.linkwechat.common.core.controller.BaseController;
 import com.linkwechat.common.core.domain.AjaxResult;
 import com.linkwechat.common.core.page.TableDataInfo;
 import com.linkwechat.common.enums.BusinessType;
+import com.linkwechat.common.utils.Threads;
 import com.linkwechat.wecom.domain.WeCustomer;
 import com.linkwechat.wecom.domain.WeCustomerQuery;
 import com.linkwechat.wecom.domain.vo.WeMakeCustomerTag;
 import com.linkwechat.wecom.service.IWeCustomerService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.context.SecurityContext;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -100,9 +103,18 @@ public class WeCustomerController extends BaseController
     @Log(title = "企业微信客户同步接口", businessType = BusinessType.DELETE)
     @GetMapping("/synchWeCustomer")
     public AjaxResult synchWeCustomer(){
-
-        weCustomerService.synchWeCustomer();
-
+        SecurityContext securityContext = SecurityContextHolder.getContext();
+        try {
+            Threads.SINGLE_THREAD_POOL.execute(new Runnable() {
+                @Override
+                public void run() {
+                    SecurityContextHolder.setContext(securityContext);
+                    weCustomerService.synchWeCustomer();
+                }
+            });
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
         return AjaxResult.success(WeConstans.SYNCH_TIP);
 
     }
