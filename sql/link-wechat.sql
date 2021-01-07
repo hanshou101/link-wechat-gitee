@@ -5999,7 +5999,7 @@ CREATE TABLE `we_group` (
   `chat_id` varchar(32) NOT NULL,
   `group_name` varchar(20) DEFAULT NULL COMMENT '群名',
   `create_time` timestamp NULL DEFAULT NULL COMMENT '创建时间',
-  `notice` varchar(100) DEFAULT NULL COMMENT '群公告',
+  `notice` text DEFAULT NULL COMMENT '群公告',
   `owner` varchar(32) DEFAULT NULL COMMENT '群主userId',
   `status` tinyint(1) DEFAULT '0' COMMENT '0 - 正常;1 - 跟进人离职;2 - 离职继承中;3 - 离职继承完成',
   PRIMARY KEY (`chat_id`)
