@@ -5966,7 +5966,8 @@ CREATE TABLE `we_flower_customer_rel` (
   `state` varchar(30) DEFAULT NULL COMMENT '企业自定义的state参数，用于区分客户具体是通过哪个「联系我」添加，由企业通过创建「联系我」方式指定',
   `external_userid` varchar(32) DEFAULT NULL COMMENT '客户id',
   `status` char(255) DEFAULT '0' COMMENT '状态（0正常 1删除）',
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id`),
+  INDEX `idx_flower_customer_rel_external_userid` (`external_userid`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 ROW_FORMAT=DYNAMIC COMMENT='具有外部联系人功能企业员工也客户的关系表';
 
 -- ----------------------------
@@ -5982,7 +5983,8 @@ CREATE TABLE `we_flower_customer_tag_rel` (
   `flower_customer_rel_id` bigint(20) NOT NULL COMMENT '添加客户的企业微信用户',
   `tag_id` varchar(32) NOT NULL COMMENT '标签id',
   `create_time` datetime DEFAULT NULL,
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id`),
+  INDEX `idx_flower_customer_rel_id`(`flower_customer_rel_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 ROW_FORMAT=DYNAMIC COMMENT='客户标签关系表';
 
 -- ----------------------------
