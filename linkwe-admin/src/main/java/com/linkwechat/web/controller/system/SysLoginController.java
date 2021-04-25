@@ -1,6 +1,5 @@
 package com.linkwechat.web.controller.system;
 
-import cn.hutool.core.collection.CollectionUtil;
 import com.linkwechat.common.constant.Constants;
 import com.linkwechat.common.core.domain.AjaxResult;
 import com.linkwechat.common.core.domain.entity.SysMenu;
@@ -54,12 +53,6 @@ public class SysLoginController
     private WeAccessTokenClient weAccessTokenClient;
 
 
-
-
-//    @Autowired
-//    private IWeGroupCodeService weGroupCodeService;
-
-
     /**
      * 登录方法
      * 
@@ -93,14 +86,12 @@ public class SysLoginController
         Set<String> roles = permissionService.getRolePermission(user);
         // 权限集合
         Set<String> permissions = permissionService.getMenuPermission(user);
-
         //校验用户是否拥有可用corpid
-//        WeCorpAccount wxCorpAccount
-//                = iWxCorpAccountService.findValidWeCorpAccount();
-//        if(null != wxCorpAccount){
-//            user.setValidCropId(true);
-//        }
-
+        WeCorpAccount wxCorpAccount
+                = iWxCorpAccountService.findValidWeCorpAccount();
+        if(null != wxCorpAccount){
+            user.setValidCropId(true);
+        }
         AjaxResult ajax = AjaxResult.success();
         ajax.put("user", user);
         ajax.put("roles", roles);
@@ -130,15 +121,15 @@ public class SysLoginController
     @GetMapping("/findWxQrLoginInfo")
     public AjaxResult findQrLoginParm(){
 
-//        WeCorpAccount validWeCorpAccount
-//                = iWxCorpAccountService.findValidWeCorpAccount();
-//        if(null != validWeCorpAccount){
-//            validWeCorpAccount.setContactSecret(null);
-//            validWeCorpAccount.setCorpSecret(null);
-//            validWeCorpAccount.setProviderSecret(null);
-//        }
+        WeCorpAccount validWeCorpAccount
+                = iWxCorpAccountService.findValidWeCorpAccount();
+        if(null != validWeCorpAccount){
+            validWeCorpAccount.setContactSecret(null);
+            validWeCorpAccount.setCorpSecret(null);
+            validWeCorpAccount.setProviderSecret(null);
+        }
 
-        return AjaxResult.success();
+        return AjaxResult.success(validWeCorpAccount);
     }
 
 
@@ -164,26 +155,18 @@ public class SysLoginController
 
 
     /**
-     * 通过企业id和企业密钥登录
+     * 租户登录
      * @param corpId
      * @param corpSecret
      * @return
      */
-    @GetMapping("/corpLogin")
-    public AjaxResult corpLogin(String corpId,String corpSecret){
-        List<WeCorpAccount> weCorpAccounts = iWxCorpAccountService.selectWeCorpAccountList(WeCorpAccount.builder()
-                .corpId(corpId)
-                .corpSecret(corpSecret)
-                .delFlag(Constants.NORMAL_CODE)
-                .build());
-        if(CollectionUtil.isEmpty(weCorpAccounts)){
+    @GetMapping("/tenantLogin")
+    public AjaxResult tenantLogin(String corpId,String corpSecret){
+        AjaxResult ajax = AjaxResult.success();
 
-            return AjaxResult.error("当前企业id与企业密码不匹配或不存在");
-        }
 
-          return AjaxResult.success(
-                  loginService.noPwdLogin(weCorpAccounts.get(0).getCropAccount())
-          );
+
+        return ajax;
     }
 
 }

@@ -9,6 +9,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.util.Date;
+import java.util.List;
 
 /**
  * @description: 自建应用相关
@@ -30,41 +31,12 @@ public class WeApp {
     /**应用id**/
     private String agentId;
 
-    /**应用名称**/
-    private String agentName;
-
 
     /**应用密钥**/
     private String agentSecret;
 
 
-    /**应用描述**/
-    private String description;
-
-    /**应用图标**/
-    private String squareLogoUrl;
-
-    /**企业应用是否被停用(1:是;0:否)**/
-    private Integer close;
-
-
-    /**企业应用可信域名**/
-    private String redirectDomain;
-
-
-    /**企业应用是否打开地理位置上报 0：不上报；1：进入会话上报；**/
-    private Integer reportLocationFlag;
-
-
-    /**是否上报用户进入应用事件。0：不接收；1：接收**/
-    private Integer isreportenter;
-
-
-    /**应用主页url**/
-    private String homeUrl;
-
-
-    /**应用类型(1:自建应用;)**/
+    /**应用类型(1:自建应用;2:小程序)**/
     private Integer appType;
 
 
@@ -82,13 +54,28 @@ public class WeApp {
     private String status;
 
 
-    /**企业应用头像的mediaid，通过素材管理接口上传图片获得mediaid，上传后会自动裁剪成方形和圆形两个头像**/
+    /**可见范围部门id，使用逗号隔开**/
+    private String allowPartys;
+
+
+    /**可见范围人员id，使用逗号隔开**/
+    private String allowUserinfos;
+
+
+    /**应用名称**/
+    private String agentName;
+
+
+    /**企业应用描述**/
+    private String description;
+
+
+    /**应用头像**/
+    private String squareLogoUrl;
+
+
     @TableField(exist = false)
     private String logoMediaid;
-
-
-
-
 
 
 }

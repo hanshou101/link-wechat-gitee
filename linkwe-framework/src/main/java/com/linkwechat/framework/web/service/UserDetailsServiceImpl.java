@@ -1,12 +1,10 @@
 package com.linkwechat.framework.web.service;
 
 import cn.hutool.core.util.ArrayUtil;
-import cn.hutool.core.util.StrUtil;
 import com.linkwechat.common.config.RuoYiConfig;
 import com.linkwechat.common.constant.Constants;
 import com.linkwechat.common.core.domain.entity.SysRole;
 import com.linkwechat.common.core.domain.entity.SysUser;
-import com.linkwechat.common.core.domain.entity.WeCorpAccount;
 import com.linkwechat.common.core.domain.model.LoginUser;
 import com.linkwechat.common.enums.UserStatus;
 import com.linkwechat.common.exception.BaseException;
@@ -14,6 +12,7 @@ import com.linkwechat.common.utils.SecurityUtils;
 import com.linkwechat.common.utils.StringUtils;
 import com.linkwechat.system.mapper.SysRoleMapper;
 import com.linkwechat.system.service.ISysUserService;
+import com.linkwechat.common.core.domain.entity.WeCorpAccount;
 import com.linkwechat.wecom.service.IWeCorpAccountService;
 import com.linkwechat.wecom.service.IWeUserService;
 import org.slf4j.Logger;
@@ -61,24 +60,23 @@ public class UserDetailsServiceImpl implements UserDetailsService
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException
     {
         SysUser user = userService.selectUserByUserName(username);
-        System.out.println(user.getUserType());
         if (StringUtils.isNull(user))
         {
-            //企业管理登录
-            //查询企业管理相关账号
-            WeCorpAccount weCorpByAccount = iWeCorpAccountService.findWeCorpByAccount(username);
-            if(null != weCorpByAccount){
-                //注册到we_user表中
-                user= SysUser.builder()
-                        .userName(weCorpByAccount.getCropAccount())
-                        .nickName(weCorpByAccount.getCompanyName())
-                        .userType(Constants.USER_TYOE_CORP_ADMIN)
-                        .roleIds(ArrayUtil.toArray(roleMapper.selectRoleList(SysRole.builder()
-                                .roleKey(Constants.DEFAULT_WECOME_CORP_ADMIN)
-                                .build()).stream().map(SysRole::getRoleId).collect(Collectors.toList()), Long.class))
-                        .password(SecurityUtils.encryptPassword(ruoYiConfig.getWeUserDefaultPwd()))
-                        .build();
-            }
+//            //企业管理登录
+//            //查询企业管理相关账号
+//            WeCorpAccount weCorpByAccount = iWeCorpAccountService.findWeCorpByAccount(username);
+//            if(null != weCorpByAccount){
+//                //注册到we_user表中
+//                user=SysUser.builder()
+//                        .userName(weCorpByAccount.getCropAccount())
+//                        .nickName(weCorpByAccount.getCompanyName())
+//                        .userType(Constants.USER_TYOE_CORP_ADMIN)
+//                        .roleIds(ArrayUtil.toArray(roleMapper.selectRoleList(SysRole.builder()
+//                                .roleKey(Constants.DEFAULT_WECOME_CORP_ADMIN)
+//                                .build()).stream().map(SysRole::getRoleId).collect(Collectors.toList()), Long.class))
+//                        .password(SecurityUtils.encryptPassword(ruoYiConfig.getWeUserDefaultPwd()))
+//                        .build();
+//            }
 
 //            else{
 //
@@ -121,11 +119,11 @@ public class UserDetailsServiceImpl implements UserDetailsService
         }
 
        //当前登录用户为企业管理，设置corpId和密钥相关
-       if(Constants.USER_TYOE_CORP_ADMIN.equals(user.getUserType())){
-          user.setWeCorpAccount(
-                  iWeCorpAccountService.findWeCorpByAccount(username)
-          );
-       }
+//       if(user.getUserType().equals(Constants.USER_TYOE_CORP_ADMIN)){
+//          user.setWeCorpAccount(
+//                  iWeCorpAccountService.findWeCorpByAccount(username)
+//          );
+//       }
 
 
         return createLoginUser(user);

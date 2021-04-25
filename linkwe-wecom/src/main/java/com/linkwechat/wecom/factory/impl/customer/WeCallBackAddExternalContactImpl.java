@@ -47,20 +47,10 @@ public class WeCallBackAddExternalContactImpl extends WeEventStrategy {
     private IWeTaskFissionRewardService weTaskFissionRewardService;
     @Autowired
     private IWeTaskFissionService weTaskFissionService;
-    @Autowired
-    private IWeCommunityNewGroupService weCommunityNewGroupService;
-    @Autowired
-    private IWeGroupCodeService weGroupCodeService;
-
-    private ThreadLocal<WeFlowerCustomerRel> weFlowerCustomerRelThreadLocal = new ThreadLocal<>();
 
     @Override
     public void eventHandle(WxCpXmlMessageVO message) {
         if (message.getExternalUserId() != null) {
-            WeFlowerCustomerRel weFlowerCustomerRel = weFlowerCustomerRelService.getOne(new LambdaQueryWrapper<WeFlowerCustomerRel>()
-                    .eq(WeFlowerCustomerRel::getExternalUserid, message.getExternalUserId())
-                    .eq(WeFlowerCustomerRel::getUserId,message.getUserId()));
-            weFlowerCustomerRelThreadLocal.set(weFlowerCustomerRel);
             weCustomerService.getCustomersInfoAndSynchWeCustomer(message.getExternalUserId());
         }
         if (message.getState() != null && message.getWelcomeCode() != null) {
@@ -74,7 +64,6 @@ public class WeCallBackAddExternalContactImpl extends WeEventStrategy {
 
     //裂变任务处理
     private void taskFissionRecordHandle(String state, String wecomCode, String userId, String externalUserId) {
-        log.info("裂变任务处理  >>>>>>>>>>start");
         //查询裂变客户任务记录
         String fissionRecordId = state.substring(WeConstans.FISSION_PREFIX.length());
         WeTaskFissionRecord weTaskFissionRecord = weTaskFissionRecordService.selectWeTaskFissionRecordById(Long.valueOf(fissionRecordId));
@@ -82,23 +71,20 @@ public class WeCallBackAddExternalContactImpl extends WeEventStrategy {
             //查询裂变任务详情
             WeTaskFission weTaskFission = weTaskFissionService
                     .selectWeTaskFissionById(weTaskFissionRecord.getTaskFissionId());
-            Long fissNum = weTaskFissionRecord.getFissNum();
-            if (weFlowerCustomerRelThreadLocal.get() == null){
-                fissNum++;
-                weTaskFissionRecord.setFissNum(fissNum);
-            }
-            log.info("查询裂变任务详情  >>>>>>>>>>{}",JSONObject.toJSONString(weTaskFissionRecord));
+
+            Long fissNum = weTaskFissionRecord.getFissNum() + 1;
+            weTaskFissionRecord.setFissNum(fissNum);
+
             if (weTaskFission != null){
                 //发送欢迎语
-                WeWelcomeMsg.WeWelcomeMsgBuilder weWelcomeMsgBuilder = WeWelcomeMsg.builder().welcome_code(wecomCode);
-                weWelcomeMsgBuilder.text(WeWelcomeMsg.Text.builder()
-                        .content(weTaskFission.getWelcomeMsg()).build());
+                String welcomeMsg = weTaskFission.getWelcomeMsg();
+                WeWelcomeMsg.WeWelcomeMsgBuilder weWelcomeMsgBuilder = JSONObject.parseObject(welcomeMsg, WeWelcomeMsg.WeWelcomeMsgBuilder.class);
+                weWelcomeMsgBuilder.welcome_code(wecomCode);
                 weCustomerService.sendWelcomeMsg(weWelcomeMsgBuilder.build());
             }
 
             //裂变数量完成任务处理,消费兑换码
             if (fissNum >= weTaskFission.getFissNum()){
-                log.info("裂变数量完成任务处理,消费兑换码  >>>>>>>>>>{}",fissNum);
                 weTaskFissionRecord.setCompleteTime(new Date());
                 WeTaskFissionReward reward = new WeTaskFissionReward();
                 reward.setTaskFissionId(weTaskFissionRecord.getTaskFissionId());
@@ -109,9 +95,8 @@ public class WeCallBackAddExternalContactImpl extends WeEventStrategy {
                 fissionReward.setRewardUserId(weTaskFissionRecord.getCustomerId());
                 weTaskFissionRewardService.updateWeTaskFissionReward(fissionReward);
             }
-            log.info("裂变任务处理变更  >>>>>>>>>>{}",JSONObject.toJSONString(weTaskFissionRecord));
+
             weTaskFissionRecordService.updateWeTaskFissionRecord(weTaskFissionRecord);
-            log.info("裂变任务处理  >>>>>>>>>>end");
         }
     }
 
@@ -125,19 +110,12 @@ public class WeCallBackAddExternalContactImpl extends WeEventStrategy {
      */
     private void empleCodeHandle(String state, String wecomCode, String userId, String externalUserId) {
         try {
-            log.debug("递增扫码次数>>>>>>>>>>>>>>>");
-            // 增加扫码次数
-            weEmpleCodeService.updateScanTimesByState(state);
             log.info("执行发送欢迎语>>>>>>>>>>>>>>>");
             WeWelcomeMsg.WeWelcomeMsgBuilder weWelcomeMsgBuilder = WeWelcomeMsg.builder().welcome_code(wecomCode);
-            // 获取员工活码相关信息
             WeEmpleCodeDto messageMap = weEmpleCodeService.selectWelcomeMsgByState(state);
             if (messageMap != null) {
                 String empleCodeId = messageMap.getEmpleCodeId();
-
-                // 查询对应员工活码
-
-                // 查询活码对应标签
+                //查询活码对应标签
                 List<WeEmpleCodeTag> tagList = weEmpleCodeTagService.list(new LambdaQueryWrapper<WeEmpleCodeTag>()
                         .eq(WeEmpleCodeTag::getEmpleCodeId, empleCodeId));
                 //查询外部联系人与通讯录关系数据
@@ -159,26 +137,18 @@ public class WeCallBackAddExternalContactImpl extends WeEventStrategy {
                     weFlowerCustomerTagRelService.saveOrUpdateBatch(weFlowerCustomerTagRels);
                 });
                 log.debug(">>>>>>>>>欢迎语查询结果：{}", JSONObject.toJSONString(messageMap));
-                // 发送欢迎语
                 if (messageMap != null) {
-
                     if (StringUtils.isNotEmpty(messageMap.getWelcomeMsg())) {
                         weWelcomeMsgBuilder.text(WeWelcomeMsg.Text.builder()
                                 .content(messageMap.getWelcomeMsg()).build());
                     }
-
-                    // 构造WeMediaDto。要么是普通情况创建的员工活码，使用创建时指定的素材，要么是新客拉群信创建的员工活码，使用对应群活码图片作为素材
                     if (StringUtils.isNotEmpty(messageMap.getCategoryId())) {
-                        WeMediaDto weMediaDto = weMaterialService.uploadTemporaryMaterial(messageMap.getMaterialUrl(), MediaType.IMAGE.getMediaType(),messageMap.getMaterialName());
-                        bindAttachments(weWelcomeMsgBuilder, weMediaDto);
-                    }
-
-                    WeCommunityNewGroup communityNewGroup = weCommunityNewGroupService.getOne(new LambdaQueryWrapper<WeCommunityNewGroup>()
-                            .eq(WeCommunityNewGroup::getEmplCodeId, Long.valueOf(empleCodeId)));
-                    if (StringUtils.isNotNull(communityNewGroup)) {
-                        WeGroupCode weGroupCode = weGroupCodeService.selectWeGroupCodeById(communityNewGroup.getGroupCodeId());
-                        WeMediaDto weMediaDto = weMaterialService.uploadTemporaryMaterial(weGroupCode.getCodeUrl(), MediaType.IMAGE.getMediaType(), weGroupCode.getActivityName());
-                        bindAttachments(weWelcomeMsgBuilder, weMediaDto);
+                        WeMediaDto weMediaDto = weMaterialService
+                                .uploadTemporaryMaterial(messageMap.getMaterialUrl(), MediaType.IMAGE.getMediaType(),messageMap.getMaterialName());
+                        Optional.ofNullable(weMediaDto).ifPresent(media -> {
+                            weWelcomeMsgBuilder.image(WeWelcomeMsg.Image.builder().media_id(media.getMedia_id())
+                                    .pic_url(media.getUrl()).build());
+                        });
                     }
                     weCustomerService.sendWelcomeMsg(weWelcomeMsgBuilder.build());
                 }
@@ -187,18 +157,6 @@ public class WeCallBackAddExternalContactImpl extends WeEventStrategy {
             e.printStackTrace();
             log.error("执行发送欢迎语失败！", e);
         }
-    }
-
-    private void bindAttachments(WeWelcomeMsg.WeWelcomeMsgBuilder weWelcomeMsgBuilder, WeMediaDto weMediaDto) {
-        Optional.ofNullable(weMediaDto).ifPresent(media -> {
-            List attachments = new ArrayList();
-            JSONObject json = new JSONObject();
-            json.put("msgtype",weMediaDto.getType());
-            json.put(weMediaDto.getType(),WeWelcomeMsg.Image.builder().media_id(media.getMedia_id())
-                    .pic_url(media.getUrl()).build());
-            attachments.add(json);
-            weWelcomeMsgBuilder.attachments(attachments);
-        });
     }
 
     private boolean isFission(String str) {

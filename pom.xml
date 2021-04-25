@@ -31,7 +31,7 @@
         <poi.version>3.17</poi.version>
         <velocity.version>1.7</velocity.version>
         <jwt.version>0.9.0</jwt.version>
-        <forest.version>1.5.0-RC3</forest.version>
+        <forest.version>1.5.0</forest.version>
         <lombok.version>1.18.16</lombok.version>
         <reflectasm.version>1.11.9</reflectasm.version>
         <hutool.version>5.4.1</hutool.version>
@@ -83,16 +83,6 @@
                 <groupId>com.github.pagehelper</groupId>
                 <artifactId>pagehelper-spring-boot-starter</artifactId>
                 <version>${pagehelper.boot.version}</version>
-                <exclusions>
-<!--                    <exclusion>-->
-<!--                        <groupId>com.github.jsqlparser</groupId>-->
-<!--                        <artifactId>jsqlparser</artifactId>-->
-<!--                    </exclusion>-->
-                    <exclusion>
-                        <groupId>org.mybatis.spring.boot</groupId>
-                        <artifactId>mybatis-spring-boot-starter</artifactId>
-                    </exclusion>
-                </exclusions>
             </dependency>
 
             <!-- 获取系统信息 -->
@@ -221,7 +211,7 @@
             <!--forset-->
             <dependency>
                 <groupId>com.dtflys.forest</groupId>
-                <artifactId>spring-boot-starter-forest</artifactId>
+                <artifactId>forest-spring-boot-starter</artifactId>
                 <version>${forest.version}</version>
             </dependency>
 
@@ -255,12 +245,6 @@
                 <groupId>com.baomidou</groupId>
                 <artifactId>mybatis-plus-boot-starter</artifactId>
                 <version>${mybatis-plus.version}</version>
-                <exclusions>
-                    <exclusion>
-                        <groupId>com.github.jsqlparser</groupId>
-                        <artifactId>jsqlparser</artifactId>
-                    </exclusion>
-                </exclusions>
             </dependency>
 
             <dependency>
@@ -286,15 +270,6 @@
                 <artifactId>spring-cloud-starter-alibaba-nacos-discovery</artifactId>
                 <version>${nacos.version}</version>
             </dependency>
-
-            <!-- https://mvnrepository.com/artifact/com.github.jsqlparser/jsqlparser -->
-            <dependency>
-                <groupId>com.github.jsqlparser</groupId>
-                <artifactId>jsqlparser</artifactId>
-                <version>1.4</version>
-            </dependency>
-
-
 
             <dependency>
                 <groupId>javax.xml.bind</groupId>

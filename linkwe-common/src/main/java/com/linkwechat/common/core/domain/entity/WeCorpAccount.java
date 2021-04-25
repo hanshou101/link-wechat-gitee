@@ -14,7 +14,7 @@ import javax.validation.constraints.NotBlank;
 
 /**
  * 企业id相关配置对象 wx_corp_account
- *
+ * 
  * @author ruoyi
  * @date 2020-08-24
  */
@@ -79,5 +79,5 @@ public class WeCorpAccount extends BaseEntity
 
 
     @ApiModelProperty("企业管理员账号")
-    private String cropAccount;
+    private String corpAccount;
 }

@@ -59,16 +59,7 @@ public class WeCommunityNewGroupController extends BaseController {
     @Log(title = "新客自动拉群", businessType = BusinessType.INSERT)
     @PostMapping("/")
     public AjaxResult add(@RequestBody @Validated WeCommunityNewGroupDto communityNewGroupDto) {
-        try {
-            return toAjax(weCommunityNewGroupService.add(communityNewGroupDto));
-        } catch (Exception e) {
-            e.printStackTrace();
-            if (e instanceof WeComException) {
-                return AjaxResult.error(e.getMessage());
-            } else {
-                return AjaxResult.error("请求接口异常！");
-            }
-        }
+        return toAjax(weCommunityNewGroupService.add(communityNewGroupDto));
     }
 
     /**

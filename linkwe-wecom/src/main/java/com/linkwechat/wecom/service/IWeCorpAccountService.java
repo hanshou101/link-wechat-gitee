@@ -1,7 +1,8 @@
 package com.linkwechat.wecom.service;
 
-import java.util.List;
 import com.linkwechat.common.core.domain.entity.WeCorpAccount;
+
+import java.util.List;
 
 /**
  * 企业id相关配置Service接口
@@ -70,6 +71,7 @@ public interface IWeCorpAccountService
      * 客户流失通知开关查询
      */
     public String getCustomerChurnNoticeSwitch();
+
 
     WeCorpAccount findWeCorpByAccount(String corpAccount);
 }
