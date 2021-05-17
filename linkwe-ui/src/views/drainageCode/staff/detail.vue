@@ -167,7 +167,7 @@ export default {
         <el-form-item label="类型：">{{ type[form.codeType] }}</el-form-item>
         <el-form-item label="设置：">{{
           `客户添加时${
-            form.isJoinConfirmFriends === 1 ? '无' : ''
+            form.skipVerify === 1 ? '无' : ''
           }需经过确认自动成为好友`
         }}</el-form-item>
         <el-form-item label="创建人：">{{ form.createBy }}</el-form-item>

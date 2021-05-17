@@ -39,7 +39,7 @@ export default {
       form: {
         codeType: 3,
         qrcode: '',
-        isJoinConfirmFriends: 0,
+        skipVerify: 0,
         weEmpleCodeTags: [],
         weEmpleCodeUseScops: [],
       },

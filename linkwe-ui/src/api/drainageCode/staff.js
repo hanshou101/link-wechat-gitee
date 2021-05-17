@@ -3,7 +3,7 @@ const service = window.CONFIG.services.wecom + '/code'
 
 /**
  * 获取员工活码列表
- * @param {*} params 
+ * @param {*} params
 {
     "pageNum": "当前页",
     "pageSize": "每页显示条数",
@@ -37,7 +37,7 @@ export function getDetail(id) {
  * @param {*} data
 {
     "id": "员工活码id",
-    "isJoinConfirmFriends": "客户添加时无需经过确认自动成为好友",
+    "skipVerify": "客户添加时无需经过确认自动成为好友",
     "codeType": "活码类型:1:单人;2:多人;3:批量;",
     "activityScene": "活动场景",
     "welcomeMsg": "欢迎语",
@@ -65,10 +65,10 @@ export function update(data) {
 
 /**
  * 新增员工活码
- * @param {*} data 
+ * @param {*} data
 {
     "codeType": "活码类型:1:单人;2:多人;3:批量;",
-    "isJoinConfirmFriends": "客户添加时无需经过确认自动成为好友:1:是;0:否",
+    "skipVerify": "客户添加时无需经过确认自动成为好友:1:是;0:否",
     "activityScene": "活动场景",
     "welcomeMsg": "欢迎语",
     "weEmpleCodeUseScops": [{

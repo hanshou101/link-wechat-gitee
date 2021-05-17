@@ -13,11 +13,11 @@
       <template v-if="device !== 'mobile'">
         <search id="header-search" class="right-menu-item" />
 
-        <el-tooltip content="源码地址" effect="dark" placement="bottom">
+        <!-- <el-tooltip content="源码地址" effect="dark" placement="bottom">
           <div class="right-menu-item hover-effect">
             <svg-icon icon-class="github" @click="goto(0)" />
           </div>
-        </el-tooltip>
+        </el-tooltip> -->
 
         <!-- <el-tooltip content="文档地址" effect="dark" placement="bottom">
           <div class="right-menu-item hover-effect">

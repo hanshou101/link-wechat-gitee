@@ -19,7 +19,7 @@ export default {
       form: {
         codeType: 1,
         qrCode: '',
-        isJoinConfirmFriends: 0,
+        skipVerify: 0,
         weEmpleCodeTags: [],
         weEmpleCodeUseScops: [],
         scenario: ''
@@ -149,11 +149,11 @@ export default {
           >{{ form.weEmpleCodeUseScops.length ? '修改' : '添加' }}</el-button
         >
       </el-form-item>
-      <el-form-item label="添加设置" prop="isJoinConfirmFriends">
+      <el-form-item label="添加设置" prop="skipVerify">
         <el-checkbox
           :true-label="1"
           :false-label="0"
-          v-model="form.isJoinConfirmFriends"
+          v-model="form.skipVerify"
           >客户添加时无需经过确认自动成为好友</el-checkbox
         >
       </el-form-item>
