@@ -71,9 +71,11 @@ logging:
 path:
   log: ./logs
 
-#H5地址路径
+# H5地址路径
 H5:
-  url: www.baidu.com
+  url:
+  fissionUrl:
+  fissionGroupUrl:
 
 # Spring配置
 spring:
@@ -107,7 +109,7 @@ spring:
     # 端口，默认为6379
     port: 6379
     # 密码
-    password:
+    password: ""
     # 连接超时时间
     timeout: 10s
     lettuce:
@@ -265,8 +267,4 @@ weixin:
   appid:
   secret:
 
- #H5地址路径
-H5:
-  url: 
-  fissionUrl:
-  fissionGroupUrl:
+
