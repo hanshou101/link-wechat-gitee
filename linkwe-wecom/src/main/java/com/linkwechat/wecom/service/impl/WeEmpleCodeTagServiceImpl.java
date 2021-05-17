@@ -114,11 +114,21 @@ public class WeEmpleCodeTagServiceImpl extends ServiceImpl<WeEmpleCodeTagMapper,
 
     /**
      * 批量逻辑删除
-     * @param ids
+     * @param empleCodeIds
      * @return
      */
     @Override
-    public int batchRemoveWeEmpleCodeTagIds(List<Long>  ids) {
-        return weEmpleCodeTagMapper.batchRemoveWeEmpleCodeTagIds(ids);
+    public int batchRemoveWeEmpleCodeTagIds(List<Long> empleCodeIds) {
+        return weEmpleCodeTagMapper.batchRemoveWeEmpleCodeTagIds(empleCodeIds);
+    }
+
+    @Override
+    public int deleteWeEmpleCodeTagByEmpleCodeId(Long empleCodeId) {
+        return weEmpleCodeTagMapper.deleteWeEmpleCodeTagByEmpleCodeId(empleCodeId);
+    }
+
+    @Override
+    public int deleteWeEmpleCodeTagByEmpleCodeIds(Long[] empleCodeIds) {
+        return weEmpleCodeTagMapper.deleteWeEmpleCodeTagByEmpleCodeIds(empleCodeIds);
     }
 }

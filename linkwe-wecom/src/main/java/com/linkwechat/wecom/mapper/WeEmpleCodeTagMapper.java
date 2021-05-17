@@ -83,10 +83,12 @@ public interface WeEmpleCodeTagMapper extends BaseMapper<WeEmpleCodeTag>
 
     /**
      * 批量逻辑删除
-     * @param ids 员工活码id列表
+     * @param empleCodeIds 员工活码id列表
      * @return
      */
-    public int batchRemoveWeEmpleCodeTagIds(@Param("ids") List<Long> ids);
+    public int batchRemoveWeEmpleCodeTagIds(@Param("empleCodeIds") List<Long> empleCodeIds);
 
 
+    int deleteWeEmpleCodeTagByEmpleCodeId(Long empleCodeId);
+    int deleteWeEmpleCodeTagByEmpleCodeIds(Long[] empleCodeIds);
 }

@@ -2982,7 +2982,9 @@ CREATE TABLE `we_user` (
   `is_activate` tinyint(4) DEFAULT NULL COMMENT '激活状态: 1=已激活，2=已禁用，4=未激活，5=退出企业,6=删除',
   `isOpenChat` tinyint(4) DEFAULT '0' COMMENT '是否开启会话存档 0：关闭 1：开启',
   `create_by` varchar(20) DEFAULT NULL,
+  `create_time` datetime DEFAULT NULL COMMENT '创建时间',
   `update_by` varchar(20) DEFAULT NULL,
+  `update_time` datetime DEFAULT NULL COMMENT '更新时间',
   PRIMARY KEY (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 ROW_FORMAT=DYNAMIC COMMENT='通讯录相关客户';
 

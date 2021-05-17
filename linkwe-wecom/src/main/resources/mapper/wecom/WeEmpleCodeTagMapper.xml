@@ -104,10 +104,20 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         update we_emple_code_tag  set
         del_flag = 2
         where emple_code_id in
-        <foreach collection="ids" item="id" index="index"
+        <foreach collection="empleCodeIds" item="empleCodeId" index="index"
                  separator="," open="(" close=")">
-            #{id}
+            #{empleCodeId}
         </foreach>
     </update>
-    
+
+    <delete id="deleteWeEmpleCodeTagByEmpleCodeId" parameterType="Long">
+        delete from we_emple_code_tag where emple_code_id = #{empleCodeId}
+    </delete>
+
+    <delete id="deleteWeEmpleCodeTagByEmpleCodeIds" parameterType="String">
+        delete from we_emple_code_tag where emple_code_id in
+        <foreach item="empleCodeId" collection="array" open="(" separator="," close=")">
+            #{empleCodeId}
+        </foreach>
+    </delete>
 </mapper>

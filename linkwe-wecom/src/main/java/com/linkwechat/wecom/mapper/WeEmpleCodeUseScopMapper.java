@@ -81,10 +81,11 @@ public interface WeEmpleCodeUseScopMapper extends BaseMapper<WeEmpleCodeUseScop>
 
     /**
      * 批量物理删除
-     * @param ids 员工活码id列表
+     * @param empleCodeIds 员工活码id列表
      * @return
      */
-    int batchRemoveWeEmpleCodeUseScopIds(List<Long> ids);
+    int batchRemoveWeEmpleCodeUseScopIds(@Param("empleCodeIds") List<Long> empleCodeIds);
 
-
+    int deleteWeEmpleCodeUseScopByEmpleCodeId(Long empleCodeId);
+    int deleteWeEmpleCodeUseScopByEmpleCodeIds(Long[] empleCodeIds);
 }

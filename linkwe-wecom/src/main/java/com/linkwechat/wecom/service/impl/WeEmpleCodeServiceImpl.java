@@ -2,11 +2,9 @@ package com.linkwechat.wecom.service.impl;
 
 import cn.hutool.core.collection.CollectionUtil;
 import com.alibaba.fastjson.JSONObject;
-import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.linkwechat.common.constant.WeConstans;
 import com.linkwechat.common.core.redis.RedisCache;
-import com.linkwechat.common.exception.wecom.WeComException;
 import com.linkwechat.common.utils.SecurityUtils;
 import com.linkwechat.common.utils.SnowFlakeUtil;
 import com.linkwechat.common.utils.StringUtils;
@@ -19,8 +17,6 @@ import com.linkwechat.wecom.domain.dto.WeEmpleCodeDto;
 import com.linkwechat.wecom.domain.dto.WeExternalContactDto;
 import com.linkwechat.wecom.mapper.WeCommunityNewGroupMapper;
 import com.linkwechat.wecom.mapper.WeEmpleCodeMapper;
-import com.linkwechat.wecom.mapper.WeEmpleCodeTagMapper;
-import com.linkwechat.wecom.mapper.WeEmpleCodeUseScopMapper;
 import com.linkwechat.wecom.service.IWeEmpleCodeService;
 import com.linkwechat.wecom.service.IWeEmpleCodeTagService;
 import com.linkwechat.wecom.service.IWeEmpleCodeUseScopService;
@@ -166,10 +162,13 @@ public class WeEmpleCodeServiceImpl extends ServiceImpl<WeEmpleCodeMapper, WeEmp
             e.printStackTrace();
         }
         if (this.baseMapper.updateWeEmpleCode(weEmpleCode) == 1) {
+            iWeEmpleCodeUseScopService.deleteWeEmpleCodeUseScopByEmpleCodeId(weEmpleCode.getId());
             if (CollectionUtil.isNotEmpty(weEmpleCode.getWeEmpleCodeUseScops())) {
                 weEmpleCode.getWeEmpleCodeUseScops().forEach(item -> item.setEmpleCodeId(weEmpleCode.getId()));
                 iWeEmpleCodeUseScopService.saveOrUpdateBatch(weEmpleCode.getWeEmpleCodeUseScops());
             }
+
+            weEmpleCodeTagService.deleteWeEmpleCodeTagByEmpleCodeId(weEmpleCode.getId());
             if (CollectionUtil.isNotEmpty(weEmpleCode.getWeEmpleCodeTags())) {
                 weEmpleCode.getWeEmpleCodeTags().forEach(item -> item.setEmpleCodeId(weEmpleCode.getId()));
                 weEmpleCodeTagService.saveOrUpdateBatch(weEmpleCode.getWeEmpleCodeTags());
@@ -203,7 +202,7 @@ public class WeEmpleCodeServiceImpl extends ServiceImpl<WeEmpleCodeMapper, WeEmp
         if (weEmpleCode != null && weEmpleCode.getConfigId() != null) {
             weExternalContactClient.delContactWay(weEmpleCode.getConfigId());
         }
-        // 删除对应的新科拉群信息
+        // 删除对应的新客拉群信息
         communityNewGroupMapper.removeWeCommunityNewGroupByEmplCodeId(id);
         // 删除员工活码
         return this.baseMapper.deleteWeEmpleCodeById(id);

@@ -79,8 +79,12 @@ public interface IWeEmpleCodeUseScopService extends IService<WeEmpleCodeUseScop>
 
     /**
      * 批量物理删除
-     * @param ids
+     * @param empleCodeIds
      * @return
      */
-    public int batchRemoveWeEmpleCodeUseScopIds(List<Long> ids);
+    public int batchRemoveWeEmpleCodeUseScopIds(List<Long> empleCodeIds);
+
+
+    public int deleteWeEmpleCodeUseScopByEmpleCodeId(Long empleCodeId);
+    public int deleteWeEmpleCodeUseScopByEmpleCodeIds(Long[] empleCodeIds);
 }

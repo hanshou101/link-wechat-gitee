@@ -19,11 +19,14 @@
         <result property="scanTimes" column="scan_times" />
         <result property="state" column="state" />
         <collection property="weEmpleCodeUseScops" ofType="com.linkwechat.wecom.domain.WeEmpleCodeUseScop">
+            <result property="id" column="wecus_id"/>
+            <result property="businessIdType" column="business_id_type"/>
             <result property="businessId" column="business_id"/>
             <result property="businessName" column="business_name"/>
             <result property="mobile" column="mobile"/>
         </collection>
         <collection property="weEmpleCodeTags" ofType="com.linkwechat.wecom.domain.WeEmpleCodeTag">
+            <result property="id" column="wect_id"/>
             <result property="tagId" column="tag_id"/>
             <result property="tagName" column="tag_name"/>
         </collection>
@@ -68,16 +71,19 @@
             wecode.qr_code,
             wecode.state,
             wecode.scan_times,
+            wecusn.id as wecus_id,
+            wecusn.business_id_type,
             wecusn.business_id,
             wecusn.business_name,
             wecusn.mobile,
+            wect.id as wect_id,
             wect.tag_id,
             wect.tag_name
         from
             we_emple_code wecode
         left join (
             SELECT
-                wecus.emple_code_id, wecus.business_id, wecus.business_name,wu.mobile
+                wecus.id, wecus.emple_code_id, wecus.business_id_type, wecus.business_id, wecus.business_name,wu.mobile
             FROM
                 we_emple_code_use_scop wecus
             LEFT JOIN we_user wu ON

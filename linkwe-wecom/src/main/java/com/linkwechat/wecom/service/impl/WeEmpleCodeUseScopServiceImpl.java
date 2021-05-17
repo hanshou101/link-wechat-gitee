@@ -116,11 +116,21 @@ public class WeEmpleCodeUseScopServiceImpl extends ServiceImpl<WeEmpleCodeUseSco
 
     /**
      * 批量逻辑删除
-     * @param ids
+     * @param empleCodeIds
      * @return
      */
     @Override
-    public int batchRemoveWeEmpleCodeUseScopIds(List<Long> ids) {
-        return weEmpleCodeUseScopMapper.batchRemoveWeEmpleCodeUseScopIds(ids);
+    public int batchRemoveWeEmpleCodeUseScopIds(List<Long> empleCodeIds) {
+        return weEmpleCodeUseScopMapper.batchRemoveWeEmpleCodeUseScopIds(empleCodeIds);
+    }
+
+    @Override
+    public int deleteWeEmpleCodeUseScopByEmpleCodeId(Long empleCodeId) {
+        return weEmpleCodeUseScopMapper.deleteWeEmpleCodeUseScopByEmpleCodeId(empleCodeId);
+    }
+
+    @Override
+    public int deleteWeEmpleCodeUseScopByEmpleCodeIds(Long[] empleCodeIds) {
+        return weEmpleCodeUseScopMapper.deleteWeEmpleCodeUseScopByEmpleCodeIds(empleCodeIds);
     }
 }

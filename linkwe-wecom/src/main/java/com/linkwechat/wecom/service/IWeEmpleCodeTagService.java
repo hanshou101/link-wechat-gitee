@@ -80,10 +80,12 @@ public interface IWeEmpleCodeTagService extends IService<WeEmpleCodeTag>
 
     /**
      * 批量逻辑删除
-     * @param ids
+     * @param empleCodeIds
      * @return
      */
-    public int batchRemoveWeEmpleCodeTagIds(List<Long> ids);
+    public int batchRemoveWeEmpleCodeTagIds(List<Long> empleCodeIds);
 
 
+    public int deleteWeEmpleCodeTagByEmpleCodeId(Long empleCodeId);
+    public int deleteWeEmpleCodeTagByEmpleCodeIds(Long[] empleCodeIds);
 }
