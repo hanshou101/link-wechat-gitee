@@ -104,7 +104,7 @@ export default {
     },
     syncMsg(data) {
       let { msgid, messageId } = data
-      syncMsg({ msgids: [msgid], messageId })
+      syncMsg({ msgids: JSON.parse(msgid), messageId })
         .then(({ data }) => {
           this.msgSuccess('同步成功')
           this.getList()
