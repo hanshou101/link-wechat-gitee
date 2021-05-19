@@ -1,6 +1,8 @@
 package com.linkwechat.wecom.domain.dto;
 
 import lombok.Data;
+
+import javax.validation.constraints.NotEmpty;
 import javax.validation.constraints.NotNull;
 import java.util.List;
 
@@ -22,7 +24,7 @@ public class WeCommunityNewGroupDto {
     /**
      * 指定的员工(id)
      */
-    @NotNull(message = "使用员工不能为空")
+    @NotEmpty(message = "使用员工不能为空")
     private List<String> emplList;
 
     /**
@@ -40,7 +42,7 @@ public class WeCommunityNewGroupDto {
     /**
      * 标签id列表
      */
-    @NotNull(message = "标签不能为空")
+    @NotEmpty(message = "标签不能为空")
     private List<String> tagList;
 
     /**
