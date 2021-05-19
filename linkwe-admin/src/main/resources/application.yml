@@ -240,6 +240,8 @@ wecome:
     - /get_jsapi_ticket
     - /ticket/get
     - /message/send
+    - /agent/get
+    - /agent/set
   #企微回调通知配置
   callBack:
     appIdOrCorpId:

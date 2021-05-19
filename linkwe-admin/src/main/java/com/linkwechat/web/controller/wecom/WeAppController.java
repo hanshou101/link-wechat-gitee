@@ -24,7 +24,7 @@ public class WeAppController extends BaseController {
 
 
 
-    @PostMapping("/addWeapp")
+    @PostMapping("/addWeApp")
     public AjaxResult addWeApp(@RequestBody WeApp weApp){
 
         iWeAppService.addWeApp(weApp);
@@ -34,7 +34,7 @@ public class WeAppController extends BaseController {
 
 
 
-    @PostMapping("/updateWeApp")
+    @PutMapping("/updateWeApp")
    public AjaxResult updateWeApp(@RequestBody WeApp weApp){
         iWeAppService.updateWeApp(weApp);
         return AjaxResult.success();

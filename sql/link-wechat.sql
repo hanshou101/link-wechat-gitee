@@ -1762,7 +1762,7 @@ CREATE TABLE `we_app` (
   `app_type` tinyint(4) DEFAULT '1' COMMENT '应用类型(1:自建应用;)',
   `create_time` datetime DEFAULT NULL COMMENT '应用创建时间',
   `del_flag` char(1) DEFAULT '0' COMMENT '删除标志（0代表存在 2代表删除）',
-  `status` char(1) DEFAULT '1' COMMENT '帐号状态（0正常 1停用)',
+  `status` char(1) DEFAULT '0' COMMENT '帐号状态（0正常 1停用)',
   `allow_partys` varchar(255) DEFAULT NULL COMMENT '可见部门',
   `allow_userinfos` varchar(255) DEFAULT NULL COMMENT '可见用户',
   PRIMARY KEY (`id`)

@@ -1,5 +1,5 @@
 <script>
-import { getList, update } from '@/api/appTool/selfApp'
+import { getList, add, update } from '@/api/appTool/selfApp'
 // import clipboard from "clipboard";
 
 export default {
@@ -66,7 +66,7 @@ export default {
     submit() {
       this.$refs['form'].validate((valid) => {
         if (valid) {
-          update(this.form)
+          ;(this.form.id ? update : add)(this.form)
             .then(() => {
               this.msgSuccess('操作成功')
               this.dialogVisible = false
@@ -149,7 +149,7 @@ export default {
       @pagination="getList()"
     /> -->
 
-    <el-dialog :title="form.id ? '查看' : '新增'" :visible.sync="dialogVisible">
+    <el-dialog :title="form.id ? '更新' : '新增'" :visible.sync="dialogVisible">
       <el-form
         ref="form"
         label-position="right"
