@@ -2887,7 +2887,9 @@ CREATE TABLE `we_task_fission_complete_record` (
   `fission_record_id` bigint(20) NOT NULL COMMENT '任务裂变记录表id',
   `customer_id` varchar(64) NOT NULL DEFAULT 'NULL' COMMENT '裂变客户id',
   `customer_name` varchar(100) DEFAULT NULL COMMENT '裂变客户姓名',
+  `customer_avatar` varchar(200) DEFAULT NULL COMMENT '裂变客户头像',
   `create_time` datetime DEFAULT NULL COMMENT '创建时间',
+  `status` tinyint(1) NOT NULL DEFAULT '1' COMMENT '状态 0 有效 1 无效',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 ROW_FORMAT=DYNAMIC COMMENT='裂变任务完成记录';
 
