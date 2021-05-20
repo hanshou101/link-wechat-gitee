@@ -115,19 +115,17 @@ public class CommonController {
      */
     @PostMapping("/common/uploadFile2Cos")
     public AjaxResult uploadFile2Cos(MultipartFile file) throws Exception {
-//        try {
-//
-//            String fileName = FileUploadUtils.upload2Cos(file, cosConfig);
-//
-//            AjaxResult ajax = AjaxResult.success();
-//            ajax.put("fileName", fileName);
-//            ajax.put("url", url(fileName));
-//            return ajax;
-//        } catch (Exception e) {
-//            return AjaxResult.error(e.getMessage());
-//        }
+        try {
 
-        return uploadFile(file);
+            String fileName = FileUploadUtils.upload2Cos(file, cosConfig);
+
+            AjaxResult ajax = AjaxResult.success();
+            ajax.put("fileName", fileName);
+            ajax.put("url", url(fileName));
+            return ajax;
+        } catch (Exception e) {
+            return AjaxResult.error(e.getMessage());
+        }
     }
 
 
