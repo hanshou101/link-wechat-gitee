@@ -41,10 +41,10 @@ public class WeCustomerTrajectory {
     //0:正常;1:删除;2:完成
     private String status;
 
-    //当前员工的id
+    //企业成员userid
     private String userId;
 
 
-    //当前应用的id
+    //应用id
     private String agentId;
 }

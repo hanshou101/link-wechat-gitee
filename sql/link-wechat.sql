@@ -2145,6 +2145,8 @@ CREATE TABLE `we_customer_trajectory` (
   `start_time` time DEFAULT NULL COMMENT '处理开始时间',
   `end_time` time DEFAULT NULL COMMENT '处理结束时间',
   `status` char(1) DEFAULT '0' COMMENT '0:正常;1:完成;2:删除',
+  `user_id` varchar(32) DEFAULT NULL COMMENT '企业成员userid',
+  `agent_id` bigint(20) DEFAULT NULL COMMENT '应用id',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 ROW_FORMAT=DYNAMIC;
 
