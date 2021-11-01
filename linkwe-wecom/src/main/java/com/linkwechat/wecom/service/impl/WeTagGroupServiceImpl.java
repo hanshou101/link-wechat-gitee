@@ -125,12 +125,17 @@ public class WeTagGroupServiceImpl extends ServiceImpl<WeTagGroupMapper, WeTagGr
                     weTags.stream().map(WeTag::getTagId).collect(Collectors.toList())).eq(WeTag::getGroupId, weTagGroup.getGroupId()));
 
             if (CollectionUtil.isNotEmpty(removeWeTags)) {
+                // 获取当前标签组下状态Status为0的标签
+                List<WeTag> initWeTags = this.iWeTagService.list(new LambdaQueryWrapper<WeTag>().eq(WeTag::getGroupId, weTagGroup.getGroupId()).eq(WeTag::getStatus, Constants.NORMAL_CODE));
+                // 如果标签组下最初的标签和需要删除的标签个数相等时，需要把标签组一并删除
+                WeCropDelDto weCropDelDto = WeCropDelDto.builder()
+                        .tag_id(ArrayUtil.toArray(removeWeTags.stream().map(WeTag::getTagId).collect(Collectors.toList()), String.class))
+                        .build();
+                if (CollectionUtil.isNotEmpty(initWeTags) && initWeTags.size() == removeWeTags.size()) {
+                    weCropDelDto.builder().group_id(ArrayUtil.toArray(ListUtil.toList(weTagGroup.getGroupId()), String.class));
+                }
                 //同步删除微信端的标签
-                weCropTagClient.delCorpTag(
-                        WeCropDelDto.builder()
-                                .group_id(ArrayUtil.toArray(ListUtil.toList(weTagGroup.getGroupId()), String.class))
-                                .tag_id(ArrayUtil.toArray(removeWeTags.stream().map(WeTag::getTagId).collect(Collectors.toList()), String.class))
-                                .build());
+                weCropTagClient.delCorpTag(weCropDelDto);
 
                 //移除本地
                 iWeTagService.removeByIds(removeWeTags.stream().map(WeTag::getTagId).collect(Collectors.toList()));
