@@ -27,15 +27,15 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             (SELECT GROUP_CONCAT(wu.user_name) FROM we_user wu WHERE wu.user_id=wc.first_user_id) as userName,
             (SELECT GROUP_CONCAT(wt.tag_id) FROM we_flower_customer_tag_rel wfctr
             LEFT JOIN we_tag wt ON wt.tag_id= wfctr.tag_id
-            WHERE wfctr.external_userid=wc.external_userid AND wc.first_user_id=wfctr.user_id AND wt.tag_type=3
+            WHERE wfctr.external_userid=wc.external_userid AND wc.first_user_id=wfctr.user_id AND wt.tag_type=3 AND wfctr.del_flag=0
             )  as personTagIds,
             (SELECT GROUP_CONCAT(wt.name) FROM we_flower_customer_tag_rel wfctr
             LEFT JOIN we_tag wt ON wt.tag_id= wfctr.tag_id
-            WHERE wfctr.external_userid=wc.external_userid AND wc.first_user_id=wfctr.user_id AND wt.tag_type=3
+            WHERE wfctr.external_userid=wc.external_userid AND wc.first_user_id=wfctr.user_id AND wt.tag_type=3 AND wfctr.del_flag=0
             )  as personTagNames,
             (SELECT GROUP_CONCAT(wt.name) FROM we_flower_customer_tag_rel wfctr
             LEFT JOIN we_tag wt ON wt.tag_id= wfctr.tag_id
-            WHERE wfctr.external_userid=wc.external_userid AND wc.first_user_id=wfctr.user_id AND wt.tag_type=1
+            WHERE wfctr.external_userid=wc.external_userid AND wc.first_user_id=wfctr.user_id AND wt.tag_type=1 AND wfctr.del_flag=0
             )  as tagNames
         FROM
         we_customer wc
