@@ -270,7 +270,7 @@ public class WeUserServiceImpl extends ServiceImpl<WeUserMapper, WeUser> impleme
                         update(WeUser.builder()
                                 .isConfigCustomerContact(new Integer(1))
                                 .build(),new LambdaQueryWrapper<WeUser>()
-                                .eq(WeUser::getUserId,ListUtil.toList(followUserList.getFollow_user())));
+                                .in(WeUser::getUserId,ListUtil.toList(followUserList.getFollow_user())));
 
 
                     }
