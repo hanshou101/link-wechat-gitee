@@ -38,7 +38,7 @@ public class WeCommonAccessTokenInterceptor implements Interceptor<WeResultDto> 
      */
     @Override
     public boolean beforeExecute(ForestRequest request) {
-        String token = iWeAccessTokenService.findCommonAccessToken();
+        String token = iWeAccessTokenService.findContactAccessToken();
         request.replaceOrAddQuery("access_token", token);
         return true;
     }
