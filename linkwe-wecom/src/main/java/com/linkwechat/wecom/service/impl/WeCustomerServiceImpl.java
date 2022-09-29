@@ -626,7 +626,7 @@ public class WeCustomerServiceImpl extends ServiceImpl<WeCustomerMapper, WeCusto
                     //设置标签
                     List<ExternalUserTag> tags = followUser.getTags();
                     if(CollectionUtil.isNotEmpty(tags)){
-                        weCustomer.setTagIds(Joiner.on(",").join(tags));
+                        weCustomer.setTagIds(Joiner.on(",").join(tags.stream().map(ExternalUserTag::getTag_id).collect(Collectors.toList())));
                         List<WeFlowerCustomerTagRel> tagRels=new ArrayList<>();
                         tags.stream().forEach(k->{
                             tagRels.add(
