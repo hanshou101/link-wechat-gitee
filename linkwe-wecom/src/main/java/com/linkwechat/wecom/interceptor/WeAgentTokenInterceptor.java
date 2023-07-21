@@ -14,6 +14,7 @@ import com.linkwechat.common.utils.StringUtils;
 import com.linkwechat.common.utils.spring.SpringUtils;
 import com.linkwechat.domain.wecom.query.WeBaseQuery;
 import com.linkwechat.domain.wecom.vo.WeResultVo;
+import com.linkwechat.domain.wecom.vo.agent.query.WeAgentRemoteQuery;
 import com.linkwechat.wecom.service.IQwAccessTokenService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
@@ -39,6 +40,7 @@ public class WeAgentTokenInterceptor extends WeForestInterceptor implements Inte
         }
         String corpId = "";
         Integer agentId = null;
+        String secret = null;
         Object[] arguments = request.getArguments();
         for (Object argument : arguments) {
             if (argument instanceof WeBaseQuery) {
@@ -46,11 +48,14 @@ public class WeAgentTokenInterceptor extends WeForestInterceptor implements Inte
                 corpId = query.getCorpid();
                 agentId = Integer.valueOf(query.getAgentid());
             }
+            if (argument instanceof WeAgentRemoteQuery) {
+                secret = ((WeAgentRemoteQuery) argument).getSecret();
+            }
         }
         if (StringUtils.isEmpty(corpId) && Objects.isNull(agentId)) {
             throw new WeComException("未获取入参中的信息");
         }
-        String token = iQwAccessTokenService.findAgentAccessToken(corpId, agentId);
+        String token = iQwAccessTokenService.findAgentAccessToken(corpId, agentId, secret);
         request.replaceOrAddQuery("access_token", token);
         return true;
     }
@@ -106,6 +111,7 @@ public class WeAgentTokenInterceptor extends WeForestInterceptor implements Inte
             //删除缓存
             String corpId = "";
             Integer agentId = null;
+            String secret = null;
             Object[] arguments = request.getArguments();
             for (Object argument : arguments) {
                 if (argument instanceof WeBaseQuery) {
@@ -113,12 +119,15 @@ public class WeAgentTokenInterceptor extends WeForestInterceptor implements Inte
                     corpId = query.getCorpid();
                     agentId = Integer.valueOf(query.getAgentid());
                 }
+                if (argument instanceof WeAgentRemoteQuery) {
+                    secret = ((WeAgentRemoteQuery) argument).getSecret();
+                }
             }
             if (StringUtils.isEmpty(corpId) && Objects.isNull(agentId)) {
                 throw new WeComException("未获取入参中的信息");
             }
             iQwAccessTokenService.removeAgentAccessToken(corpId, agentId);
-            String token = iQwAccessTokenService.findAgentAccessToken(corpId, agentId);
+            String token = iQwAccessTokenService.findAgentAccessToken(corpId, agentId, secret);
             request.replaceOrAddQuery("access_token", token);
 
         }

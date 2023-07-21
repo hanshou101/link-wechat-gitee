@@ -172,16 +172,21 @@ public class QwAccessTokenServiceImpl implements IQwAccessTokenService {
     }
 
     @Override
-    public String findAgentAccessToken(String corpId, Integer agentId) {
+    public String findAgentAccessToken(String corpId, Integer agentId, String secret) {
         String weAgentTokenKey = StringUtils.format(WeConstans.WE_AGENT_ACCESS_TOKEN, corpId, agentId);
         String weAccessToken = redisService.getCacheObject(weAgentTokenKey);
         //为空,请求微信服务器同时缓存到redis中
         if (StringUtils.isEmpty(weAccessToken)) {
-            WeAgentInfo weAgentInfo = weAgentInfoService.getAgentInfoByAgentId(agentId);
-            if (Objects.isNull(weAgentInfo)) {
-                throw new WeComException("无可用的应用");
+            String secretReal = secret;
+            if (StringUtils.isEmpty(secretReal)) {
+                WeAgentInfo weAgentInfo = weAgentInfoService.getAgentInfoByAgentId(agentId);
+                if (Objects.isNull(weAgentInfo)) {
+                    throw new WeComException("无可用的应用");
+                }
+                secretReal = weAgentInfo.getSecret();
             }
-            WeCorpTokenVo weCorpTokenVo = weTokenClient.getToken(corpId, weAgentInfo.getSecret());
+
+            WeCorpTokenVo weCorpTokenVo = weTokenClient.getToken(corpId, secretReal);
 
             if (Objects.nonNull(weCorpTokenVo) && StringUtils.isNotEmpty(weCorpTokenVo.getAccessToken())) {
                 weAccessToken = weCorpTokenVo.getAccessToken();

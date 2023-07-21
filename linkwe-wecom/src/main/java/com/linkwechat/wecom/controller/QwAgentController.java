@@ -3,6 +3,7 @@ package com.linkwechat.wecom.controller;
 import com.linkwechat.common.core.domain.AjaxResult;
 import com.linkwechat.domain.wecom.vo.WeResultVo;
 import com.linkwechat.domain.wecom.vo.agent.query.WeAgentQuery;
+import com.linkwechat.domain.wecom.vo.agent.query.WeAgentRemoteQuery;
 import com.linkwechat.domain.wecom.vo.agent.vo.WeAgentDetailVo;
 import com.linkwechat.domain.wecom.vo.agent.vo.WeAgentListVo;
 import com.linkwechat.wecom.service.IQwAgentService;
@@ -50,6 +51,17 @@ public class QwAgentController {
         return AjaxResult.success(weAgentDetail);
     }
 
+    /**
+     * 应用详情
+     *
+     * @param query 入参
+     * @return WeAgentDetailVo
+     */
+    @PostMapping("/getRemoteAgentDetail")
+    public AjaxResult<WeAgentDetailVo> getRemoteAgentDetail(@RequestBody WeAgentRemoteQuery query) {
+        WeAgentDetailVo weAgentDetail = qwAgentService.getRemoteAgentDetail(query);
+        return AjaxResult.success(weAgentDetail);
+    }
     /**
      * 设置应用
      *

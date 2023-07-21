@@ -3,6 +3,7 @@ package com.linkwechat.wecom.client;
 import com.dtflys.forest.annotation.*;
 import com.linkwechat.domain.wecom.vo.WeResultVo;
 import com.linkwechat.domain.wecom.vo.agent.query.WeAgentQuery;
+import com.linkwechat.domain.wecom.vo.agent.query.WeAgentRemoteQuery;
 import com.linkwechat.domain.wecom.vo.agent.vo.WeAgentDetailVo;
 import com.linkwechat.domain.wecom.vo.agent.vo.WeAgentListVo;
 import com.linkwechat.wecom.interceptor.WeAgentTokenInterceptor;
@@ -30,6 +31,13 @@ public interface WeAgentClient {
     @Get(url = "/agent/get?agentid={$query.agentid}")
     WeAgentDetailVo getAgentDetail(@Var("query") WeAgentQuery query);
 
+    /**
+     * 根据应用id获取应用详情
+     * @param query 应用id
+     * @return {@link WeAgentDetailVo}
+     */
+    @Get(url = "/agent/get?agentid={$query.agentid}")
+    WeAgentDetailVo getRemoteAgentDetail(@Var("query") WeAgentRemoteQuery query);
     /**
      * 设置应用
      * @param query {@link WeAgentQuery}

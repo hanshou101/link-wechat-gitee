@@ -3,6 +3,7 @@ package com.linkwechat.fegin;
 import com.linkwechat.common.core.domain.AjaxResult;
 import com.linkwechat.domain.wecom.vo.WeResultVo;
 import com.linkwechat.domain.wecom.vo.agent.query.WeAgentQuery;
+import com.linkwechat.domain.wecom.vo.agent.query.WeAgentRemoteQuery;
 import com.linkwechat.domain.wecom.vo.agent.vo.WeAgentDetailVo;
 import com.linkwechat.domain.wecom.vo.agent.vo.WeAgentListVo;
 import com.linkwechat.fallback.QwAgentFallbackFactory;
@@ -34,6 +35,15 @@ public interface QwAgentClient {
      */
     @PostMapping("/agent/getAgentDetail")
     public AjaxResult<WeAgentDetailVo> getAgentDetail(@RequestBody WeAgentQuery query);
+
+    /**
+     * 从企业微信查询应用详情
+     *
+     * @param query 入参
+     * @return WeAgentDetailVo
+     */
+    @PostMapping("/agent/getRemoteAgentDetail")
+    public AjaxResult<WeAgentDetailVo> getRemoteAgentDetail(@RequestBody WeAgentRemoteQuery query);
 
     /**
      * 设置应用

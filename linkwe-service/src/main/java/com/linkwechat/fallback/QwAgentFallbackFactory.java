@@ -3,6 +3,7 @@ package com.linkwechat.fallback;
 import com.linkwechat.common.core.domain.AjaxResult;
 import com.linkwechat.domain.wecom.vo.WeResultVo;
 import com.linkwechat.domain.wecom.vo.agent.query.WeAgentQuery;
+import com.linkwechat.domain.wecom.vo.agent.query.WeAgentRemoteQuery;
 import com.linkwechat.domain.wecom.vo.agent.vo.WeAgentDetailVo;
 import com.linkwechat.domain.wecom.vo.agent.vo.WeAgentListVo;
 import com.linkwechat.fegin.QwAgentClient;
@@ -25,6 +26,11 @@ public class QwAgentFallbackFactory implements QwAgentClient {
 
     @Override
     public AjaxResult<WeAgentDetailVo> getAgentDetail(WeAgentQuery query) {
+        return null;
+    }
+
+    @Override
+    public AjaxResult<WeAgentDetailVo> getRemoteAgentDetail(WeAgentRemoteQuery query) {
         return null;
     }
 
