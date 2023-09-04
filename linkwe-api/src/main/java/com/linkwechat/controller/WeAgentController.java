@@ -8,7 +8,6 @@ import com.linkwechat.common.core.domain.AjaxResult;
 import com.linkwechat.common.core.page.TableDataInfo;
 import com.linkwechat.common.utils.SecurityUtils;
 import com.linkwechat.domain.WeAgentInfo;
-import com.linkwechat.domain.WeAgentMsg;
 import com.linkwechat.domain.WeCorpAccount;
 import com.linkwechat.domain.agent.query.WeAgentAddQuery;
 import com.linkwechat.domain.agent.query.WeAgentEditQuery;
@@ -17,7 +16,7 @@ import com.linkwechat.domain.agent.query.WeAgentMsgListQuery;
 import com.linkwechat.domain.agent.vo.LwAgentListVo;
 import com.linkwechat.domain.agent.vo.WeAgentMsgListVo;
 import com.linkwechat.domain.agent.vo.WeAgentMsgVo;
-import com.linkwechat.domain.wecom.vo.agent.query.WeAgentQuery;
+import com.linkwechat.domain.wecom.vo.agent.query.WeAgentRemoteQuery;
 import com.linkwechat.domain.wecom.vo.agent.vo.WeAgentDetailVo;
 import com.linkwechat.fegin.QwAgentClient;
 import com.linkwechat.service.IWeAgentInfoService;
@@ -30,7 +29,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
-import javax.annotation.Resource;
 import java.util.List;
 
 /**
@@ -61,10 +59,11 @@ public class WeAgentController extends BaseController {
     public AjaxResult addAgent(@RequestBody @Validated WeAgentAddQuery query) {
         log.info("新增应用信息入参query:{}", JSONObject.toJSONString(query));
         //校验新增的应用是否存在
-        WeAgentQuery weAgentQuery = new WeAgentQuery();
-        weAgentQuery.setAgentid(String.valueOf(query.getAgentId()));
-        weAgentQuery.setCorpid(SecurityUtils.getCorpId());
-        WeAgentDetailVo weAgentDetailVo = qwAgentClient.getAgentDetail(weAgentQuery).getData();
+        WeAgentRemoteQuery remoteQuery = new WeAgentRemoteQuery();
+        remoteQuery.setAgentid(String.valueOf(query.getAgentId()));
+        remoteQuery.setSecret(query.getSecret());
+        remoteQuery.setCorpid(SecurityUtils.getCorpId());
+        WeAgentDetailVo weAgentDetailVo = qwAgentClient.getRemoteAgentDetail(remoteQuery).getData();
 
 
         if(null == weAgentDetailVo){

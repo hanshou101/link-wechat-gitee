@@ -40,7 +40,7 @@ public interface IQwAccessTokenService {
 
     void removeAddressBookAccessToken(String corpId);
 
-    String findAgentAccessToken(String corpId, Integer agentId);
+    String findAgentAccessToken(String corpId, Integer agentId, String secret);
 
    void removeAgentAccessToken(String corpId, Integer agentId);
 
