@@ -11,9 +11,6 @@
 [![license](http://img.shields.io/badge/license-GPL%203.0-orange)](https://gitee.com/LinkWeChat/link-wechat/blob/master/LICENSE)
 [![木兰社区](https://img.shields.io/badge/Mulan-incubating-blue)](https://portal.mulanos.cn//)
 
-[项目手册](https://www.yuque.com/linkwechat/help) | [用户手册](https://docs.qq.com/pdf/DZUpLbEVZR3RLdmxO?) | [常见问题](https://www.yuque.com/linkwechat/help/qk5gl6) 
-
-
 </div>
 
 <p></p>
@@ -22,10 +19,6 @@
 <p></p>
 
 ---
-
-**<p align="center">【📣最近通知】还有什么想要产品/技术上友好的建议或意见，<a href="https://docs.qq.com/sheet/DZWxGU0JGVFRVdWZV" target="_blank">点击告诉我们~</a>一经采纳，将纳入开源贡献者并官网致谢，还会收到社区奖励的小礼品哦！~</p>**
-
-**<p align="center">LinkWeChat V5.0 正式发布啦，即将全面接入AI大模型，更多能力逐步升级，欢迎大家提前体验！<a href="http://demo.linkwechat.net/" target="_blank">点击立即体验~</a></p>**
 
 **<p align="center">LinkWeChat 采用前后端分离架构，前端项目请点击<a href="https://gitee.com/LinkWeChat/link-we-chat-front" target="_blank">LinkWeChat-Front</a></p>**
 
@@ -47,8 +40,6 @@ LinkWeChat 在集成企微强大开放能力基础上，进一步拓展灵活高
 同时核心能力100%开源，持续优质迭代，技术团队开箱即用，将企业研发成本降到最低，进而解决国内SCRM工具私有化部署成本高、定制周期长及自主产权问题。
 
 2024年LinkWeChat即将全面融合AI大模型，从私域数字化正式迈向私域数智化，全链路智能化助力企业私域增长提效。
-
-[更多 LinkWeChat 的故事](https://www.yuque.com/linkwechat/help/dsatfs)
 
 ![输入图片说明](readme-pic/data2024image.png)
 
@@ -137,8 +128,6 @@ LinkWeChat SCRM 整体采用前后端分离的分布式微服务架构，灵活�
 
 点击下方链接进入官方语雀帮助手册查看项目部署方式：
 
-[帮助手册——如何快速部署 LinkWeChat](https://www.yuque.com/linkwechat/help/gt1myw)
-
 建议服务器最低配置：
 
 | 类型 | 配置 |
@@ -156,8 +145,6 @@ LinkWeChat SCRM 整体采用前后端分离的分布式微服务架构，灵活�
 [企业微信-企业内部开发-API 文档](https://open.work.weixin.qq.com/api/doc/90000/90003/90556)
 
 点击下方链接进入官方语雀帮助手册查看常见问题的相关描述及更多帮助：
-
-[帮助手册——常见问题](https://www.yuque.com/linkwechat/help/qk5gl6)
 
 # 四、最近更新
 
