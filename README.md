@@ -39,15 +39,9 @@ LinkWeChat 在集成企微强大开放能力基础上，进一步拓展灵活高
 
 同时核心能力100%开源，持续优质迭代，技术团队开箱即用，将企业研发成本降到最低，进而解决国内SCRM工具私有化部署成本高、定制周期长及自主产权问题。
 
-2024年LinkWeChat即将全面融合AI大模型，从私域数字化正式迈向私域数智化，全链路智能化助力企业私域增长提效。
-
-![输入图片说明](readme-pic/data2024image.png)
-
 ## 1.2 能力
 
-LinkWeChat SCRM V5.x 基于私域营销全链路的业务闭环，实现前链路全域规模化获客、中链路智能精细化运营以及后链路自动化精准营销，并在此基础上全面融入AI+RPA能力（规划中），助力企业私域数智化增长。
-
-![输入图片说明](readme-pic/new-kuangjiaimage.png)
+LinkWeChat SCRM V5.x 基于私域营销全链路的业务闭环，实现前链路全域规模化获客、中链路智能精细化运营以及后链路自动化精准营销，助力企业私域数智化增长。
 
 整个系统共分为十大模块：
 
@@ -71,8 +65,6 @@ LinkWeChat 基于企业微信从服务内部到对外全面开放能力，可为
 * 采用主流 Java 架构，具备高拓展性、灵活性，避免 PHP 架构的缺点
 * 对外提供内部 API，低成本二次开发
 
-![输入图片说明](readme-pic/youshi.png)
-
 ## 1.4 愿景
 
 LinkWeChat 不做私域营销专家，而是通过开源让每个企业都是自己的私域流量营销专家：
@@ -87,18 +79,14 @@ LinkWeChat 不做私域营销专家，而是通过开源让每个企业都是自
 
 ## 2.1 系统架构
 
-LinkWeChat SCRM 整体采用前后端分离的分布式微服务架构，灵活高效，具备高拓展性：
-
-![输入图片说明](readme-pic/jishujiagouimage.png)
-
-## 2.2 技术栈
-
 本项目基于 [RuoYi-Cloud](https://gitee.com/y_project/RuoYi-Cloud) 后台开发框架，感谢 [RuoYi-Cloud](https://gitee.com/y_project/RuoYi-Cloud) 的开源。
+
+LinkWeChat SCRM 整体采用前后端分离的分布式微服务架构，灵活高效，具备高拓展性。
 
 * 前端技术栈：ES6、Vue、Vuex、Vue-router、Vue-cli、Axios、Element-ui；
 * 后端技术栈：Spring Boot、Spring Cloud & Alibaba、Nacos、Mybatis-plus、xxljob、RabbitMQ、Forest；
 
-## 2.3 项目结构
+## 2.2 项目结构
 
 **后端结构**
 
@@ -124,9 +112,7 @@ LinkWeChat SCRM 整体采用前后端分离的分布式微服务架构，灵活�
 ├── linkwe-uniapp		// uniapp短链小程序项目
 ```
 
-## 2.4 项目部署
-
-点击下方链接进入官方语雀帮助手册查看项目部署方式：
+## 2.3 项目部署
 
 建议服务器最低配置：
 
