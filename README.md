@@ -1,45 +1,9 @@
-<p></p>
-<p></p>
 
-![输入图片说明](readme-pic/logo.png)
-
-<div align="center">
-
-[![star](https://gitee.com/LinkWeChat/link-wechat/badge/star.svg?theme=gvp)](https://gitee.com/LinkWeChat/link-wechat/stargazers)
-[![fork](https://gitee.com/LinkWeChat/link-wechat/badge/fork.svg?theme=gvp)](https://gitee.com/LinkWeChat/link-wechat/members)
-[![LinkWeChat](https://img.shields.io/badge/LinkWeChat-V5.1.1-brightgreen)](https://www.yuque.com/linkwechat/help/ci1n9p)
-[![license](http://img.shields.io/badge/license-GPL%203.0-orange)](https://gitee.com/LinkWeChat/link-wechat/blob/master/LICENSE)
-[![木兰社区](https://img.shields.io/badge/Mulan-incubating-blue)](https://portal.mulanos.cn//)
-
-</div>
-
-<p></p>
-<p></p>
-<p></p>
-<p></p>
-
----
-
-**<p align="center">LinkWeChat 采用前后端分离架构，前端项目请点击<a href="https://gitee.com/LinkWeChat/link-we-chat-front" target="_blank">LinkWeChat-Front</a></p>**
-
-
-**<p align="center">如果您觉得我们的开源项目很有帮助，请点击 :star: Star 支持 LinkWeChat 开源团队:heart:</p>**
-
----
 
 # 一、 关于 LinkWeChat
 
-## 1.1 介绍
 
-> LinkWeChat, Link to WeChat.
-
-LinkWeChat 作为唯一 **以开源为核心的** 私域数智化解决方案提供商，是国内首批基于企业微信的开源SCRM。
-
-LinkWeChat 在集成企微强大开放能力基础上，进一步拓展灵活高效的客户运营及多元化精准营销能力，让客户与企业之间建立强链接，帮助企业提高客户运营效率，强化营销能力，拓展盈利空间，是企业私域流量管理与营销的综合解决方案。
-
-同时核心能力100%开源，持续优质迭代，技术团队开箱即用，将企业研发成本降到最低，进而解决国内SCRM工具私有化部署成本高、定制周期长及自主产权问题。
-
-## 1.2 能力
+## 1.1 能力
 
 LinkWeChat SCRM V5.x 基于私域营销全链路的业务闭环，实现前链路全域规模化获客、中链路智能精细化运营以及后链路自动化精准营销，助力企业私域数智化增长。
 
@@ -56,23 +20,6 @@ LinkWeChat SCRM V5.x 基于私域营销全链路的业务闭环，实现前链�
 *   **企业风控** ：会话合规存档，敏感内容全局风控；
 *   **管理中心** ：组织架构、自建应用全融合，实现“一个后台”；
 
-## 1.3 优势
-
-LinkWeChat 基于企业微信从服务内部到对外全面开放能力，可为电商、零售、教育、金融等垂直场景提供企微私域管理基础架构，主要优势有：
-
-* 全面对接企微开放 API，无需重复对接，快速上手
-* 二次整合封装企微 API，避免重复踩坑
-* 采用主流 Java 架构，具备高拓展性、灵活性，避免 PHP 架构的缺点
-* 对外提供内部 API，低成本二次开发
-
-## 1.4 愿景
-
-LinkWeChat 不做私域营销专家，而是通过开源让每个企业都是自己的私域流量营销专家：
-
-* 集成企业微信基础能力，拿来即用
-* 针对垂直行业提供一站式营销解决方案
-* 开放自身平台能力，让更多的开发者参与进来
-* 与企业微信共同助力企业数字化转型
 
 # 二、关于项目
 
@@ -86,31 +33,6 @@ LinkWeChat SCRM 整体采用前后端分离的分布式微服务架构，灵活�
 * 前端技术栈：ES6、Vue、Vuex、Vue-router、Vue-cli、Axios、Element-ui；
 * 后端技术栈：Spring Boot、Spring Cloud & Alibaba、Nacos、Mybatis-plus、xxljob、RabbitMQ、Forest；
 
-## 2.2 项目结构
-
-**后端结构**
-
-```
-├── linkwe-api                // 系统业务接口模块
-├── linkwe-auth               // 角色权限部门用户认证等模块
-├── linkwe-common             // 公共组件模块
-├── linkwe-fileservice	      // 文件服务模块
-├── linkwe-framework	      // 框架配置
-├── linkwe-gateway            // 网关服务
-├── linkwe-scheduler	      // 定时任务相关模块
-├── linkwe-service            // 系统service层抽取,与数据库相关交互
-├── linkwe-wecome             // 企微接口实现
-├── linkwe-wx-api             // 系统中设计微信公众号相关接口模块
-
-```
-
-**前端结构**
-
-```
-├── linkwe-pc			// 后台项目
-├── linkwe-mobile		// 移动端项目包含移动工作台、任务宝、群裂变等H5
-├── linkwe-uniapp		// uniapp短链小程序项目
-```
 
 ## 2.3 项目部署
 
@@ -132,39 +54,5 @@ LinkWeChat SCRM 整体采用前后端分离的分布式微服务架构，灵活�
 
 点击下方链接进入官方语雀帮助手册查看常见问题的相关描述及更多帮助：
 
-# 四、最近更新
 
-## V5.0 更新日志
 
-- [x] 系统UI全面调优，支持自定义；
-- [x] 新增销售中心：线索公海自动分配，员工协作跟进；
-- [x] 新增外链类素材：支持外部链接轨迹记录；
-- [x] 新增客群去重：一键查询重复入群客户，提醒员工；
-- [x] 新增代客下单：手动添加订单信息，识别转化客户；
-- [x] 新增客服问答库：建立企业知识中心，客服自动智能回复；
-- [x] 新增默认欢迎语：保证每个新客户都有企业自定义欢迎语；
-- [x] 新增获客助手：官方链接，一键获取新客户；
-- [x] 重构新客拉群/标签建群/关键词群，更符合业务场景；
-- [x] 优化客户/客群裂变，支持卡片分享；
-- [x] 优化员工/客群活码，分享更快捷，统计更强大；
-- [x] 优化智能短链使用流程；
-- [x] 优化微信客服升级服务；
-- [x] 优化客群活码，支持无限群活码；
-- [x] 优化企微群发相关逻辑；
-- [x] 优化客户SOP/客群SOP相关功能；
-- [x] 优化企业朋友圈相关功能；
-- [x] 优化会话存档&敏感词相关功能；
-- [x] 修复了一些已知问题；
-- [x] 其余各模块UI细节调优。
-
-# 五、奖项荣誉
-
-LinkWeChat 凭借着出色的产品能力和专业的技术能力，已经在各个专业领域获得众多奖项。同时 LinkWeChat 已加入木兰开源社区孵化项目，得到了更加专业的技术支持与相关知识产权扶持，未来将会以更加严谨规范的专业能力服务各企业与行业。
-
-![输入图片说明](readme-pic/rongyuimage.png)
-
----
-
-**<p align="center">如果您觉得我们的开源项目很有帮助，请点击 :star: Star 支持 LinkWeChat 开源团队:heart:</p>**
-
----
